@@ -13,13 +13,13 @@
 <meta property="og:description" content="Dez projetos com SQL, Power BI, Python, ETL e BigQuery.">
 <meta property="og:image" content="https://gersonjuniordev.github.io/site/compartilhar.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffc20e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc20e'/%3E%3Cpath d='M4 23l7-6 6 4 11-13' fill='none' stroke='%2315181b' stroke-width='4'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#061626">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23061626'/%3E%3Cpath d='M4 23l7-6 6 4 11-13' fill='none' stroke='%238fd8ff' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
 <style>
-:root{--amarelo:#ffc20e;--tinta:#15181b;--papel:#fff;--cinza:#eef0f1;--linha:#cfd4d7;--suave:#535b61;--margem:clamp(20px,5vw,72px)}
+:root{--noite:#061626;--gelo:#8fd8ff;--azul:#1b5fb5;--claro:#d9edff;--tinta:#0b1f33;--papel:#fff;--cinza:#edf3f8;--linha:#c9d6e1;--suave:#4c6072;--margem:clamp(20px,5vw,72px)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{font:400 1.0625rem/1.6 Archivo,system-ui,sans-serif;color:var(--tinta);background:var(--papel)}
@@ -31,32 +31,38 @@ h1,h2,h3{font-stretch:112%;font-weight:750;line-height:1.08;letter-spacing:-.02e
 h2{font-size:clamp(1.9rem,4.4vw,3.2rem)}
 .pular{position:absolute;left:-999px}.pular:focus{left:12px;top:12px;z-index:9;background:var(--tinta);color:#fff;padding:10px 16px}
 
-.topo{position:sticky;top:0;z-index:5;background:var(--amarelo);display:flex;justify-content:space-between;align-items:center;gap:20px;padding:0 var(--margem);min-height:64px}
+.topo{position:sticky;top:0;z-index:5;background:var(--noite);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:0 var(--margem);min-height:64px}
 .topo>a{font-weight:700;text-decoration:none;white-space:nowrap}
 .topo nav{display:flex;gap:clamp(14px,2.5vw,32px)}
 .topo nav a{text-decoration:none;padding:12px 0;border-bottom:3px solid transparent}
-.topo nav a:hover{border-color:var(--tinta)}
+.topo nav a:hover{border-color:var(--gelo)}
+.topo :focus-visible,.hero :focus-visible,.contato :focus-visible{outline-color:var(--gelo)}
 
-.hero{background:var(--amarelo);overflow:hidden}
-.apresenta{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,25vw,340px);gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(28px,5vh,64px) var(--margem) 0}
-.hero h1{font-size:clamp(2.35rem,6.3vw,5.4rem);font-weight:800;line-height:.98;letter-spacing:-.035em}
-.cargo{font-size:clamp(1.1rem,2vw,1.5rem);font-weight:650;margin-top:22px}
-.intro{max-width:56ch;margin-top:10px;font-size:clamp(1.05rem,1.4vw,1.2rem)}
+.hero{background:var(--noite);color:#fff}
+.capa{position:relative;overflow:hidden;display:flex;align-items:center;min-height:min(74vh,720px);padding:clamp(36px,6vh,72px) var(--margem)}
+.capa .fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--noite),rgb(6 22 38/0) 26%),linear-gradient(90deg,rgb(6 22 38/.86) 18%,rgb(6 22 38/.55) 46%,rgb(6 22 38/0) 72%)}
+.capa>div{position:relative;z-index:1;max-width:800px}
+.hero h1{font-size:clamp(2.35rem,5.6vw,4.9rem);font-weight:800;line-height:.99;letter-spacing:-.035em}
+.cargo{font-size:clamp(1.1rem,2vw,1.5rem);font-weight:650;margin-top:20px;color:var(--gelo)}
+.intro{max-width:52ch;margin-top:10px;font-size:clamp(1.05rem,1.4vw,1.2rem)}
 .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.botao{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid var(--tinta);font-weight:650;text-decoration:none}
-.botao.cheio,.botao:hover{background:var(--tinta);color:#fff}
-.botao.cheio:hover{background:transparent;color:var(--tinta)}
-.foto{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:6px solid var(--tinta)}
-.grafico{position:relative;margin-top:clamp(12px,3vh,36px)}
-.grafico svg{display:block;width:100%;height:clamp(210px,31vh,320px);touch-action:pan-y}
-.grafico text{font:600 14px Archivo,sans-serif;fill:var(--tinta)}
-.linha{fill:none;stroke:var(--tinta);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
-.area{fill:var(--tinta);opacity:.1}
-.legenda{padding:10px var(--margem) 22px;font-size:.95rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px}
-.legenda output{font-weight:700;font-variant-numeric:tabular-nums}
+.botao{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid var(--gelo);font-weight:650;text-decoration:none;transition:background .2s,color .2s}
+.botao.cheio,.botao:hover{background:var(--gelo);color:var(--noite)}
+.botao.cheio:hover{background:#fff;border-color:#fff}
+.foto{width:clamp(104px,10vw,148px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid var(--gelo);margin-bottom:22px}
+.grafico{position:relative}
+.grafico svg{display:block;width:100%;height:clamp(200px,28vh,280px);touch-action:pan-y}
+.grafico text{font:600 14px Archivo,sans-serif;fill:#fff}
+.linha{fill:none;stroke:var(--gelo);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.area{fill:var(--gelo);opacity:.13}
+.legenda{padding:10px var(--margem) 26px;font-size:.95rem;color:#c3d3e0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px}
+.legenda output{font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:no-preference){
  .linha{stroke-dasharray:1;animation:tracar 2.2s cubic-bezier(.6,0,.2,1) both}
  .area,.marca{animation:surgir .6s 1.7s both}
+ .capa .fundo{animation:aproximar 14s cubic-bezier(.2,.6,.3,1) both}
+ @keyframes aproximar{from{transform:scale(1.09)}}
  @keyframes tracar{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
  @keyframes surgir{from{opacity:0}}
 }
@@ -71,13 +77,13 @@ h2{font-size:clamp(1.9rem,4.4vw,3.2rem)}
 .lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(24px,3.5vw,56px)}
 .projeto[hidden]{display:none}
 .projeto{display:flex;flex-direction:column;gap:20px;scroll-margin-top:90px}
-.projeto:target h3{background:var(--amarelo);box-shadow:0 0 0 8px var(--amarelo)}
+.projeto:target h3{background:var(--claro);box-shadow:0 0 0 8px var(--claro)}
 .midia{display:block;width:100%;aspect-ratio:1316/760;padding:0;border:1px solid var(--linha);background:#fff;overflow:hidden}
 button.midia{cursor:zoom-in}
 .midia img{width:100%;height:100%;object-fit:contain;transition:transform .35s}
 button.midia:hover img{transform:scale(1.025)}
-.codigo{background:var(--tinta);color:#dfe4e7;padding:clamp(16px,2.4vw,30px);font:400 clamp(.72rem,1.08vw,.95rem)/1.55 ui-monospace,Consolas,monospace;overflow:auto}
-.codigo b{color:var(--amarelo);font-weight:600}.codigo span{color:#a3adb3}
+.codigo{background:var(--noite);color:#dfe4e7;padding:clamp(16px,2.4vw,30px);font:400 clamp(.72rem,1.08vw,.95rem)/1.55 ui-monospace,Consolas,monospace;overflow:auto}
+.codigo b{color:var(--gelo);font-weight:600}.codigo span{color:#9fb4c6}
 .nome{color:var(--suave);font-weight:600}
 .projeto h3{font-size:clamp(1.35rem,2.2vw,1.8rem);margin:4px 0 12px}
 .ferr{margin-top:12px;font-weight:650}
@@ -91,7 +97,7 @@ table{width:100%;border-collapse:collapse}
 .demanda tbody tr{border-top:1px solid var(--linha)}
 .demanda tbody th{text-align:left;font-weight:700;width:12.5rem;padding:13px 16px 13px 0}
 .barra{width:46%;padding:9px 24px 9px 0}
-.barra span{display:flex;align-items:center;justify-content:flex-end;height:30px;width:calc(var(--v)*1.36%);min-width:3.4rem;background:var(--amarelo);padding-right:9px;font-variant-numeric:tabular-nums}
+.barra span{display:flex;align-items:center;justify-content:flex-end;height:30px;width:calc(var(--v)*1.36%);min-width:3.4rem;background:var(--azul);color:#fff;padding-right:9px;font-variant-numeric:tabular-nums}
 .onde{font-size:1rem}.onde a{white-space:nowrap}
 .nota{margin-top:22px;color:var(--suave);font-size:.97rem;max-width:75ch}
 
@@ -105,15 +111,15 @@ table{width:100%;border-collapse:collapse}
 .estudos h3{font-size:1.3rem;margin-bottom:8px}
 .estudos ul{padding-left:1.1em}
 
-.contato{background:var(--tinta);color:#fff}
-.contato :focus-visible{outline-color:var(--amarelo)}
+.contato{position:relative;background:var(--noite);color:#fff;overflow:hidden}
+.contato .fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.contato::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgb(6 22 38/.9) 25%,rgb(6 22 38/0) 85%)}
+.contato>:not(.fundo){position:relative;z-index:1}
 .contato p{max-width:52ch;margin:18px 0 28px;font-size:1.15rem}
-.contato .botao{border-color:var(--amarelo)}
-.contato .botao.cheio,.contato .botao:hover{background:var(--amarelo);color:var(--tinta)}
-.contato .botao.cheio:hover{background:transparent;color:#fff}
+.contato .credito{font-size:.9rem;color:#c3d3e0;margin:clamp(56px,9vw,110px) 0 0}
 
 dialog{width:min(96vw,1400px);max-width:none;max-height:96dvh;margin:auto;padding:0;border:0;background:#fff;overflow:auto}
-dialog::backdrop{background:rgb(21 24 27/.88)}
+dialog::backdrop{background:rgb(6 22 38/.9)}
 dialog form{position:sticky;top:0;display:flex;justify-content:flex-end;background:#fff;z-index:1}
 dialog button{font:inherit;font-weight:650;min-height:48px;padding:0 22px;border:0;background:var(--tinta);color:#fff;cursor:pointer}
 dialog img{width:100%}
@@ -127,8 +133,9 @@ dialog div{display:grid;gap:12px;overflow-x:auto}
 }
 @media (max-width:620px){
  .topo>a{display:none}.topo nav{width:100%;justify-content:space-between;gap:8px;font-size:clamp(.82rem,3.9vw,1rem)}
- .apresenta{grid-template-columns:1fr;gap:20px}
- .foto{width:132px;order:-1;border-width:4px}
+ .capa{align-items:flex-end;min-height:0;padding-top:200px}
+ .capa .fundo{height:62%;object-position:72% 40%}
+ .capa::after{background:linear-gradient(to top,var(--noite) 46%,rgb(6 22 38/.1) 82%)}
  .acoes .botao{flex:1 1 auto;justify-content:center}.acoes .cheio{flex-basis:100%}
  dialog img{min-width:820px}
 }
@@ -143,14 +150,15 @@ dialog div{display:grid;gap:12px;overflow-x:auto}
 </header>
 <main>
   <section class="hero" id="inicio">
-    <div class="apresenta">
+    <div class="capa">
+      <img class="fundo" src="site/mina.webp" width="1344" height="756" alt="" fetchpriority="high">
       <div>
+        <img class="foto" src="site/gerson.webp" width="520" height="520" alt="Foto de Gerson José de Oliveira Junior">
         <h1>Gerson José de Oliveira Junior</h1>
         <p class="cargo">Data Analyst e Business Intelligence</p>
         <p class="intro">Transformo dados de operação em indicadores que orientam decisões, com SQL, Power BI e Python. Venho da telemetria de frota na mineração.</p>
         <div class="acoes"><a class="botao cheio" href="#projetos">Ver os 10 projetos</a><a class="botao" href="https://www.linkedin.com/in/gersonjuniordev/">LinkedIn</a><a class="botao" href="https://github.com/gersonjuniordev">GitHub</a></div>
       </div>
-      <img class="foto" src="site/gerson.webp" width="520" height="520" alt="Foto de Gerson José de Oliveira Junior">
     </div>
     <div class="grafico">
       <svg id="juro" role="img" aria-label="Juro real do Brasil de dezembro de 2015 a novembro de 2026: mínimo de -4,4% em julho de 2021 e máximo de 10,8% em fevereiro de 2026"></svg>
@@ -323,9 +331,11 @@ dialog div{display:grid;gap:12px;overflow-x:auto}
   </section>
 
   <section class="secao contato" id="contato">
+    <img class="fundo" src="site/fecho.webp" width="1344" height="756" alt="" loading="lazy">
     <h2>Vamos conversar sobre dados?</h2>
     <p>Procuro vagas de Analista de Dados ou BI em Belo Horizonte e região, presencial ou remoto.</p>
     <div class="acoes"><a class="botao cheio" href="https://www.linkedin.com/in/gersonjuniordev/">Falar pelo LinkedIn</a><a class="botao" href="https://github.com/gersonjuniordev/gersonjuniordev.github.io">Ver tudo no GitHub</a></div>
+    <p class="credito">As imagens da mina são ilustrativas, geradas por IA no Higgsfield.</p>
   </section>
 </main>
 <dialog id="zoom" aria-label="Imagem ampliada"><form method="dialog"><button>Fechar</button></form><div></div></dialog>
@@ -340,9 +350,9 @@ function desenhar(){
   L=svg.clientWidth;H=svg.clientHeight;
   X=i=>i/fim*L;Y=v=>H-26-(v+4.6)/(11+4.6)*(H-66);
   const d=serie.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');
-  const marca=(i,dy)=>{const x=X(i),anc=x>L-110?'end':'middle';return `<g class="marca"><circle cx="${x}" cy="${Y(vs[i])}" r="6" fill="#15181b"/><text x="${anc=='end'?x+8:x}" y="${Y(vs[i])+dy}" text-anchor="${anc}">${pct(vs[i])} em ${mes(serie[i][0])}</text></g>`};
+  const marca=(i,dy)=>{const x=X(i),anc=x>L-110?'end':'middle';return `<g class="marca"><circle cx="${x}" cy="${Y(vs[i])}" r="6" fill="#8fd8ff"/><text x="${anc=='end'?x+8:x}" y="${Y(vs[i])+dy}" text-anchor="${anc}">${pct(vs[i])} em ${mes(serie[i][0])}</text></g>`};
   svg.setAttribute('viewBox',`0 0 ${L} ${H}`);
-  svg.innerHTML=`<path class="area" d="${d}L${L} ${Y(0)}L0 ${Y(0)}Z"/><line x1="0" x2="${L}" y1="${Y(0)}" y2="${Y(0)}" stroke="#15181b" stroke-dasharray="2 5"/><path class="linha" pathLength="1" d="${d}"/>${marca(iMin,24)}${marca(iMax,-15)}<g id="cursor" visibility="hidden"><line y1="0" y2="${H}" stroke="#15181b"/><circle r="8" fill="#fff" stroke="#15181b" stroke-width="4"/></g>`;
+  svg.innerHTML=`<path class="area" d="${d}L${L} ${Y(0)}L0 ${Y(0)}Z"/><line x1="0" x2="${L}" y1="${Y(0)}" y2="${Y(0)}" stroke="#8fd8ff" stroke-dasharray="2 5"/><path class="linha" pathLength="1" d="${d}"/>${marca(iMin,24)}${marca(iMax,-15)}<g id="cursor" visibility="hidden"><line y1="0" y2="${H}" stroke="#8fd8ff"/><circle r="8" fill="#061626" stroke="#8fd8ff" stroke-width="4"/></g>`;
 }
 function ler(i){leitura.textContent=mes(serie[i][0])+': '+pct(vs[i])}
 svg.addEventListener('pointermove',ev=>{
