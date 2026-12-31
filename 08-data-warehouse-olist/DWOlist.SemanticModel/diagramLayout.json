@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 856.21218587067642,
+            "y": 318.17057833645691
+          },
+          "nodeIndex": "Acesso",
+          "nodeLineageTag": "a27dbe55-c305-4395-8f1f-8e04dd5b0a86",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1140.2121858706764,
+            "y": 318.17057833645691
+          },
+          "nodeIndex": "Análise temporal",
+          "nodeLineageTag": "9d9d2e4b-026b-4005-858b-13adf025e43f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 396.18417699891631,
+            "y": 538.34115667291383
+          },
+          "nodeIndex": "Calendario",
+          "nodeLineageTag": "8a7493c8-77ed-4095-b4bb-ea7a6b861382",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 270.79767660657842
+          },
+          "nodeIndex": "Clientes",
+          "nodeLineageTag": "a9f9da26-f20e-4ed5-b902-ccc3f06bf3c1",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 622.21218587067642,
+            "y": 358.10301262060148
+          },
+          "nodeIndex": "Produtos",
+          "nodeLineageTag": "aca4e440-04eb-402a-b50e-fca47573b472",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 336.13286839390696,
+            "y": 153.76233807135065
+          },
+          "nodeIndex": "Vendas",
+          "nodeLineageTag": "11957a69-960a-4e2f-9946-a79655f9b86e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 418.20937606602138,
+            "y": -50
+          },
+          "nodeIndex": "Vendedores",
+          "nodeLineageTag": "ece512ce-63a1-428b-887b-980f67404347",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

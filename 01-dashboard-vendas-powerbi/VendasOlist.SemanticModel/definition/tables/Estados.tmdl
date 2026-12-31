@@ -1,0 +1,30 @@
+table Estados
+	lineageTag: a29a57ca-8fa1-4e0d-b38a-6d62bb4b9a1b
+
+	column UF
+		dataType: string
+		lineageTag: d184aa4c-375a-4ec6-8527-9b30f1949d79
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: UF
+
+	column Região
+		dataType: string
+		lineageTag: a0922ffc-b490-4265-bb78-0bb9f41f0bcd
+		summarizeBy: none
+		sourceColumn: Região
+
+	partition Estados = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(type table [UF = text, #"Região" = text], {
+				        {"AC", "Norte"}, {"AP", "Norte"}, {"AM", "Norte"}, {"PA", "Norte"}, {"RO", "Norte"}, {"RR", "Norte"}, {"TO", "Norte"},
+				        {"AL", "Nordeste"}, {"BA", "Nordeste"}, {"CE", "Nordeste"}, {"MA", "Nordeste"}, {"PB", "Nordeste"}, {"PE", "Nordeste"}, {"PI", "Nordeste"}, {"RN", "Nordeste"}, {"SE", "Nordeste"},
+				        {"DF", "Centro-Oeste"}, {"GO", "Centro-Oeste"}, {"MT", "Centro-Oeste"}, {"MS", "Centro-Oeste"},
+				        {"ES", "Sudeste"}, {"MG", "Sudeste"}, {"RJ", "Sudeste"}, {"SP", "Sudeste"},
+				        {"PR", "Sul"}, {"RS", "Sul"}, {"SC", "Sul"}
+				    })
+				in
+				    Fonte
+

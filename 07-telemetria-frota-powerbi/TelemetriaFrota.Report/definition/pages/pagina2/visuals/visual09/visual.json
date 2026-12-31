@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "visual09",
+  "position": {
+    "x": 20,
+    "y": 172,
+    "z": 900,
+    "height": 528,
+    "width": 614,
+    "tabOrder": 900
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Operadores"
+                    }
+                  },
+                  "Property": "Operador"
+                }
+              },
+              "queryRef": "Operadores.Operador",
+              "nativeQueryRef": "Operador"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Operadores"
+                    }
+                  },
+                  "Property": "Tempo de casa (anos)"
+                }
+              },
+              "queryRef": "Operadores.Tempo de casa (anos)",
+              "nativeQueryRef": "Tempo de casa (anos)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Jornadas"
+                    }
+                  },
+                  "Property": "Horas operadas"
+                }
+              },
+              "queryRef": "Jornadas.Horas operadas",
+              "nativeQueryRef": "Horas operadas",
+              "displayName": "Horas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Eventos"
+                    }
+                  },
+                  "Property": "Eventos confirmados"
+                }
+              },
+              "queryRef": "Eventos.Eventos confirmados",
+              "nativeQueryRef": "Eventos confirmados",
+              "displayName": "Eventos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Eventos"
+                    }
+                  },
+                  "Property": "Eventos por 1.000 h"
+                }
+              },
+              "queryRef": "Eventos.Eventos por 1.000 h",
+              "nativeQueryRef": "Eventos por 1.000 h",
+              "displayName": "Por 1.000 h"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Eventos"
+                  }
+                },
+                "Property": "Eventos por 1.000 h"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Operadores, da maior para a menor taxa'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

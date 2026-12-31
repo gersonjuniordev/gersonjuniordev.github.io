@@ -1,0 +1,33 @@
+table Operadores
+	lineageTag: 20849387-8e26-441b-9073-848616e9e975
+
+	column 'Operador ID'
+		dataType: int64
+		isHidden
+		lineageTag: 6f1c2d03-f59c-4b1f-bf14-aaf190ae5270
+		summarizeBy: none
+		sourceColumn: Operador ID
+
+	column Operador
+		dataType: string
+		lineageTag: ec52f2a6-ada3-4e7e-808c-8adeb358ebe7
+		summarizeBy: none
+		sourceColumn: Operador
+
+	column 'Tempo de casa (anos)'
+		dataType: double
+		formatString: 0.0
+		lineageTag: e45aa351-6a4e-4ba9-a2cb-0a5b139bd6a1
+		summarizeBy: none
+		sourceColumn: Tempo de casa (anos)
+
+	partition Operadores = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.PromoteHeaders(Csv.Document(File.Contents(PastaDados & "\operadores.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Fonte, {{"operador_id", Int64.Type}, {"operador", type text}, {"tempo_casa_anos", type number}}, "en-US"),
+				    Nomes = Table.RenameColumns(Tipos, {{"operador_id", "Operador ID"}, {"operador", "Operador"}, {"tempo_casa_anos", "Tempo de casa (anos)"}})
+				in
+				    Nomes
+

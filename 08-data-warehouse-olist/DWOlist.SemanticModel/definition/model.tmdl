@@ -1,0 +1,22 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: pt-BR
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Vendas
+ref table Clientes
+ref table Produtos
+ref table Vendedores
+ref table Calendario
+ref table Acesso
+ref table 'Análise temporal'
+
+ref role 'Gerente regional'
+
+ref cultureInfo pt-BR
+

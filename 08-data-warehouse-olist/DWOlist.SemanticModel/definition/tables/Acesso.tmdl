@@ -1,0 +1,27 @@
+table Acesso
+	isHidden
+	lineageTag: a27dbe55-c305-4395-8f1f-8e04dd5b0a86
+
+	column Email
+		dataType: string
+		isHidden
+		lineageTag: 65c1eabc-dae0-48ae-aba7-411b7ae2a5bb
+		summarizeBy: none
+		sourceColumn: Email
+
+	column UF
+		dataType: string
+		isHidden
+		lineageTag: 37cd0e31-d579-4515-a59c-562fe1de835e
+		summarizeBy: none
+		sourceColumn: UF
+
+	partition Acesso = m
+		mode: import
+		source =
+				let
+				    // Exemplo. Em produção, ler de uma tabela mantida pelo time de governança
+				    Fonte = #table(type table [Email = text, UF = text], {{"gerente.mg@exemplo.com", "MG"}, {"gerente.sul@exemplo.com", "PR"}, {"gerente.sul@exemplo.com", "SC"}, {"gerente.sul@exemplo.com", "RS"}})
+				in
+				    Fonte
+

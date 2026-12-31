@@ -1,0 +1,4 @@
+/// Pasta com os dados. Troque pelo caminho no seu computador.
+expression PastaDados = "D:\Projetos\dataanalyst\dados_brutos\olist" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 984f68ed-48d6-4796-a9d2-d68a96676878
+

@@ -1,0 +1,46 @@
+table Clientes
+	lineageTag: a9f9da26-f20e-4ed5-b902-ccc3f06bf3c1
+
+	column 'Cliente SK'
+		dataType: int64
+		isHidden
+		lineageTag: 5a6fd15c-d176-4503-8dff-0f8407526c6e
+		summarizeBy: none
+		sourceColumn: Cliente SK
+
+	column 'Cliente ID'
+		dataType: string
+		isHidden
+		lineageTag: 6bf9a318-c776-4220-ad5a-cebc5639fb2c
+		summarizeBy: none
+		sourceColumn: Cliente ID
+
+	column 'UF do cliente'
+		dataType: string
+		lineageTag: 4c79de41-41df-4cab-90dd-be5d9cbf8271
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: UF do cliente
+
+	column 'Cidade do cliente'
+		dataType: string
+		lineageTag: b142b6bb-9168-4f7d-89ea-1a9699c06cad
+		summarizeBy: none
+		sourceColumn: Cidade do cliente
+
+	column 'Versão atual'
+		dataType: boolean
+		lineageTag: e5b4094a-25e9-4c63-9e80-8867cb140765
+		summarizeBy: none
+		sourceColumn: Versão atual
+
+	partition Clientes = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(File.Contents(PastaDados & "\dim_cliente.parquet")),
+				    Colunas = Table.SelectColumns(Fonte, {"cliente_sk", "cliente_id", "uf", "cidade", "atual"}),
+				    Nomes = Table.RenameColumns(Colunas, {{"cliente_sk", "Cliente SK"}, {"cliente_id", "Cliente ID"}, {"uf", "UF do cliente"}, {"cidade", "Cidade do cliente"}, {"atual", "Versão atual"}})
+				in
+				    Nomes
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "TelemetriaFrota"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "351fd9b6-53c4-4696-bd2c-7a68a9c1966b"
+  }
+}

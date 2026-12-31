@@ -1,0 +1,4 @@
+/// Pasta com os dados. Troque pelo caminho no seu computador.
+expression PastaDados = "D:\Projetos\dataanalyst\08-data-warehouse-olist\gold" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d886e240-8415-4d62-bb3a-e1fa12a49eed
+

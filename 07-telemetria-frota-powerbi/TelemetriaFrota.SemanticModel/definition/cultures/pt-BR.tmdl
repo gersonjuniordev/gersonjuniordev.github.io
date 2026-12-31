@@ -1,0 +1,137 @@
+cultureInfo pt-BR
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "eventos.taxa_antes_do_treinamento": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Eventos",
+			          "ConceptualProperty": "Taxa antes do treinamento"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Antes": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "eventos.taxa_após_o_treinamento": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Eventos",
+			          "ConceptualProperty": "Taxa após o treinamento"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Depois": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "eventos.efeito_do_treinamento_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Eventos",
+			          "ConceptualProperty": "Efeito do treinamento %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Variação": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "eventos.eventos_confirmados": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Eventos",
+			          "ConceptualProperty": "Eventos confirmados"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Eventos": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "eventos.eventos_por_1_000_h": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Eventos",
+			          "ConceptualProperty": "Eventos por 1.000 h"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Por 1.000 h": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "jornadas.horas_operadas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Jornadas",
+			          "ConceptualProperty": "Horas operadas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Horas": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

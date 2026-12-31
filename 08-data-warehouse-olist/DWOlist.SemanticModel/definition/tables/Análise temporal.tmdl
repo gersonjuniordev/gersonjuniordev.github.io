@@ -1,0 +1,35 @@
+table 'Análise temporal'
+	lineageTag: 9d9d2e4b-026b-4005-858b-13adf025e43f
+
+	calculationGroup
+		precedence: 10
+
+		calculationItem Atual = SELECTEDMEASURE()
+
+		calculationItem 'Mês anterior' = CALCULATE(SELECTEDMEASURE(), DATEADD(Calendario[Data], -1, MONTH))
+
+		calculationItem 'Ano anterior' = CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR(Calendario[Data]))
+
+		calculationItem 'Acumulado no ano' = CALCULATE(SELECTEDMEASURE(), DATESYTD(Calendario[Data]))
+
+		calculationItem 'Variação anual %' =
+				VAR Anterior = CALCULATE(SELECTEDMEASURE(), SAMEPERIODLASTYEAR(Calendario[Data]))
+				RETURN
+					IF(NOT ISBLANK(Anterior) && NOT ISBLANK(SELECTEDMEASURE()), DIVIDE(SELECTEDMEASURE() - Anterior, Anterior))
+
+			formatStringDefinition = "+0.0%;-0.0%;0.0%"
+
+	column Período
+		dataType: string
+		lineageTag: d12bd32e-7351-4f99-ad01-d240f45874e5
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordem
+
+	column Ordem
+		dataType: int64
+		isHidden
+		lineageTag: 7eded17f-737c-45dd-97d8-1b406c05030b
+		summarizeBy: none
+		sourceColumn: Ordinal
+

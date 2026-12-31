@@ -1,0 +1,104 @@
+table Vendas
+	lineageTag: 9d8b1144-e00f-4603-9cc7-0a9b287e2a0d
+
+	/// Preço dos itens de pedidos entregues, sem frete.
+	measure Receita = SUM(Vendas[Preço])
+		formatString: "R$" #,0
+		lineageTag: 00ed952d-20ba-4247-8977-abed0fdf904f
+
+	/// Pedidos distintos com pelo menos um item.
+	measure 'Pedidos com venda' = DISTINCTCOUNT(Vendas[Pedido ID])
+		formatString: #,0
+		lineageTag: 4eceac16-3ff7-4cb3-af5b-1c976131d0a0
+
+	/// Receita por pedido.
+	measure 'Ticket médio' = DIVIDE([Receita], [Pedidos com venda])
+		formatString: "R$" #,0.00
+		lineageTag: a9b50586-4208-47b2-a76c-8c8b031013d5
+
+	/// Peso do frete sobre o valor dos produtos.
+	measure 'Frete % da receita' = DIVIDE(SUM(Vendas[Frete]), [Receita])
+		formatString: 0.0%
+		lineageTag: 96cecff0-44d5-40b4-9f33-6032e4982c56
+
+	/// Receita do mês imediatamente anterior.
+	measure 'Receita mês anterior' = CALCULATE([Receita], DATEADD(Calendario[Data], -1, MONTH))
+		formatString: "R$" #,0
+		lineageTag: b300096b-a3e6-4a61-8a84-1f0783c16aeb
+
+	/// Só faz sentido em um único mês com venda e com mês anterior.
+	measure 'Variação mensal %' =
+			VAR Atual = [Receita]
+			VAR Anterior = [Receita mês anterior]
+			RETURN
+				IF(HASONEVALUE(Calendario[Mês]) && NOT ISBLANK(Atual) && NOT ISBLANK(Anterior), DIVIDE(Atual - Anterior, Anterior))
+		formatString: 0.0%
+		lineageTag: b3d65b7c-3c79-4a19-b07c-3d74b686eb20
+
+	/// Acumulado desde 1º de janeiro.
+	measure 'Receita acumulada no ano' = IF(NOT ISBLANK([Receita]), TOTALYTD([Receita], Calendario[Data]))
+		formatString: "R$" #,0
+		lineageTag: 5627475c-ea0c-4e8d-b5e0-3f2463c845b8
+
+	/// Peso da categoria no total filtrado.
+	measure 'Participação na receita' = DIVIDE([Receita], CALCULATE([Receita], ALLSELECTED(Produtos)))
+		formatString: 0.0%
+		lineageTag: 293fe843-bf11-49f6-8f66-2cfa28fceeaf
+
+	column 'Pedido ID'
+		dataType: string
+		isHidden
+		lineageTag: 6e21fe3d-59f9-44a7-b1af-f2906fa0f01f
+		summarizeBy: none
+		sourceColumn: Pedido ID
+
+	column 'Produto ID'
+		dataType: string
+		isHidden
+		lineageTag: cefcc974-e517-465a-92e2-47294e2f07d2
+		summarizeBy: none
+		sourceColumn: Produto ID
+
+	column Data
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 61bcd046-6d3c-4cea-aeb1-610bee573862
+		summarizeBy: none
+		sourceColumn: Data
+
+	column UF
+		dataType: string
+		isHidden
+		lineageTag: 379d1a4a-9ae5-43fd-b917-b32a0a6f5b60
+		summarizeBy: none
+		sourceColumn: UF
+
+	column Preço
+		dataType: decimal
+		isHidden
+		lineageTag: 215b4676-b87c-4c23-a87d-9c116cd43c4e
+		summarizeBy: none
+		sourceColumn: Preço
+
+	column Frete
+		dataType: decimal
+		isHidden
+		lineageTag: d6adf7c3-b047-45dc-a20a-432ef2581302
+		summarizeBy: none
+		sourceColumn: Frete
+
+	partition Vendas = m
+		mode: import
+		source =
+				let
+				    Itens = Table.SelectColumns(Table.PromoteHeaders(Csv.Document(File.Contents(PastaDados & "\olist_order_items.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]), {"order_id", "product_id", "price", "freight_value"}),
+				    Tipos = Table.TransformColumnTypes(Itens, {{"price", Currency.Type}, {"freight_value", Currency.Type}}, "en-US"),
+				    // Traz data e UF do pedido; a junção interna descarta itens de pedidos não entregues
+				    Pedido = Table.PrefixColumns(Table.SelectColumns(Pedidos, {"Pedido ID", "Data", "UF"}), "p"),
+				    Junta = Table.Join(Tipos, "order_id", Pedido, "p.Pedido ID", JoinKind.Inner),
+				    Nomes = Table.RenameColumns(Junta, {{"p.Pedido ID", "Pedido ID"}, {"product_id", "Produto ID"}, {"p.Data", "Data"}, {"p.UF", "UF"}, {"price", "Preço"}, {"freight_value", "Frete"}}),
+				    Final = Table.SelectColumns(Nomes, {"Pedido ID", "Produto ID", "Data", "UF", "Preço", "Frete"})
+				in
+				    Final
+

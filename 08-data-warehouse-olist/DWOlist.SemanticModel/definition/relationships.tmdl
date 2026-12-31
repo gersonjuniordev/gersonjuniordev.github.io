@@ -1,0 +1,16 @@
+relationship 3a8c1362-9bc7-5600-a6e3-d20e70b0986a
+	fromColumn: Vendas.Data
+	toColumn: Calendario.Data
+
+relationship 6807be6a-2c10-580f-b232-3989529fa768
+	fromColumn: Vendas.'Cliente SK'
+	toColumn: Clientes.'Cliente SK'
+
+relationship e2a82417-0aa5-5b2e-9b22-44420200179b
+	fromColumn: Vendas.'Produto SK'
+	toColumn: Produtos.'Produto SK'
+
+relationship dfa794db-da89-5a15-8876-0eb94db3255f
+	fromColumn: Vendas.'Vendedor SK'
+	toColumn: Vendedores.'Vendedor SK'
+

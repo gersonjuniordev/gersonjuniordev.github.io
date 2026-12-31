@@ -1,0 +1,20 @@
+relationship 28f50764-d6c7-58f8-82a4-8980b051545a
+	fromColumn: Vendas.Data
+	toColumn: Calendario.Data
+
+relationship 3db36c04-6125-5b2c-a318-d867e187b554
+	fromColumn: Pedidos.Data
+	toColumn: Calendario.Data
+
+relationship 7a64492e-f87f-57fd-866d-96a0fbf816fb
+	fromColumn: Vendas.UF
+	toColumn: Estados.UF
+
+relationship 8d03bede-3cc9-54bb-bdba-2c9f56c17850
+	fromColumn: Pedidos.UF
+	toColumn: Estados.UF
+
+relationship 3da9e270-6ce5-5845-955f-88f031179127
+	fromColumn: Vendas.'Produto ID'
+	toColumn: Produtos.'Produto ID'
+

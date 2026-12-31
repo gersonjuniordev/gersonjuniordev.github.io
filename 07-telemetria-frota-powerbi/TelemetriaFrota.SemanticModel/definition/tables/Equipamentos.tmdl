@@ -1,0 +1,44 @@
+table Equipamentos
+	lineageTag: 914ef168-934d-4abc-b65c-6c0d434ccd2c
+
+	column 'Equipamento ID'
+		dataType: int64
+		isHidden
+		lineageTag: 6db75cce-5f6f-4a76-b4e7-912489899d36
+		summarizeBy: none
+		sourceColumn: Equipamento ID
+
+	column Equipamento
+		dataType: string
+		lineageTag: 028ab654-8199-4c2e-9eb9-03e6a2d5f54f
+		summarizeBy: none
+		sourceColumn: Equipamento
+
+	column Tipo
+		dataType: string
+		lineageTag: 5c2740a7-f685-4323-b636-d7cf45d5cf01
+		summarizeBy: none
+		sourceColumn: Tipo
+
+	column 'Frente de trabalho'
+		dataType: string
+		lineageTag: a9df3eb5-fd24-4abd-8331-379b70065b54
+		summarizeBy: none
+		sourceColumn: Frente de trabalho
+
+	column 'Ano de fabricação'
+		dataType: int64
+		lineageTag: 23c28d27-6172-44a5-bbf7-f5a7d69721d5
+		summarizeBy: none
+		sourceColumn: Ano de fabricação
+
+	partition Equipamentos = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.PromoteHeaders(Csv.Document(File.Contents(PastaDados & "\equipamentos.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Fonte, {{"equipamento_id", Int64.Type}, {"tag", type text}, {"tipo", type text}, {"frente", type text}, {"ano_fabricacao", Int64.Type}}, "en-US"),
+				    Nomes = Table.RenameColumns(Tipos, {{"equipamento_id", "Equipamento ID"}, {"tag", "Equipamento"}, {"tipo", "Tipo"}, {"frente", "Frente de trabalho"}, {"ano_fabricacao", "Ano de fabricação"}})
+				in
+				    Nomes
+

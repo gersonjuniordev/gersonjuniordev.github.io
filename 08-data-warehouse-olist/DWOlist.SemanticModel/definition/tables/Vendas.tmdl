@@ -1,0 +1,125 @@
+table Vendas
+	lineageTag: 11957a69-960a-4e2f-9946-a79655f9b86e
+
+	/// Preço dos itens de todos os pedidos, sem frete.
+	measure Receita = SUM(Vendas[Preço])
+		formatString: "R$" #,0
+		lineageTag: 2e3ad93d-c228-425d-9610-cf7cb705a6b0
+
+	/// Pedidos distintos com item.
+	measure Pedidos = DISTINCTCOUNT(Vendas[Pedido ID])
+		formatString: #,0
+		lineageTag: 8f9cdb2f-d567-4f7b-92f6-678316e6a96e
+
+	/// Receita por pedido.
+	measure 'Ticket médio' = DIVIDE([Receita], [Pedidos])
+		formatString: "R$" #,0.00
+		lineageTag: cbb51ac5-ab3b-45f4-a7a2-a6ec23bfadbc
+
+	/// Pessoas distintas que compraram. Conta pela chave natural, não pela versão da SCD2.
+	measure 'Clientes ativos' = CALCULATE(DISTINCTCOUNT(Clientes[Cliente ID]), Vendas)
+		formatString: #,0
+		lineageTag: 52424124-b187-4dff-b2fb-41f50d39f917
+
+	/// Pedidos entregues depois do prometido.
+	measure '% com atraso' =
+			VAR Entregues = CALCULATE([Pedidos], NOT ISBLANK(Vendas[Atrasado]))
+			RETURN
+				DIVIDE(CALCULATE([Pedidos], Vendas[Atrasado] = TRUE()), Entregues)
+		formatString: 0.0%
+		lineageTag: 4819b78a-574c-4b9f-a2a1-916438ff1a95
+
+	/// Média por pedido: sem isso, pedido com 5 itens pesaria 5 vezes.
+	measure 'Nota média' = AVERAGEX(SUMMARIZE(Vendas, Vendas[Pedido ID], Vendas[Nota]), Vendas[Nota])
+		formatString: 0.00
+		lineageTag: 3cbc25b4-c3d6-403d-ae3e-a84c3d234b74
+
+	/// Curva de Pareto por categoria.
+	measure '% da receita acumulada' =
+			VAR Atual = [Receita]
+			VAR Categorias = ADDCOLUMNS(ALLSELECTED(Produtos[Categoria]), "@r", [Receita])
+			RETURN
+				IF(NOT ISBLANK(Atual), DIVIDE(SUMX(FILTER(Categorias, [@r] >= Atual), [@r]), SUMX(Categorias, [@r])))
+		formatString: 0.0%
+		lineageTag: 2244cb33-2c5d-4bfe-b82f-cd10640cf84f
+
+	column 'Pedido ID'
+		dataType: string
+		isHidden
+		lineageTag: d92f8884-c094-477e-a06c-0b6f0ccf2f3e
+		summarizeBy: none
+		sourceColumn: Pedido ID
+
+	column Data
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 27854295-a5bb-4130-ba87-09014e9f0ce3
+		summarizeBy: none
+		sourceColumn: Data
+
+	column 'Cliente SK'
+		dataType: int64
+		isHidden
+		lineageTag: db2d9528-853f-4c49-98a2-632ae447a893
+		summarizeBy: none
+		sourceColumn: Cliente SK
+
+	column 'Produto SK'
+		dataType: int64
+		isHidden
+		lineageTag: bf17f7e0-b730-4e1c-8a10-361fa47ab345
+		summarizeBy: none
+		sourceColumn: Produto SK
+
+	column 'Vendedor SK'
+		dataType: int64
+		isHidden
+		lineageTag: b5977f01-240a-49e2-8a89-2c515a07ecad
+		summarizeBy: none
+		sourceColumn: Vendedor SK
+
+	column Status
+		dataType: string
+		lineageTag: 02c50e9b-5910-4e4d-9d1e-88e47a34c78c
+		summarizeBy: none
+		sourceColumn: Status
+
+	column Preço
+		dataType: decimal
+		isHidden
+		lineageTag: 050f77a7-c93d-4bf1-8748-db883d4ac663
+		summarizeBy: none
+		sourceColumn: Preço
+
+	column Frete
+		dataType: decimal
+		isHidden
+		lineageTag: 51a95753-85c9-49d3-97d4-a53c5ba4092a
+		summarizeBy: none
+		sourceColumn: Frete
+
+	column Atrasado
+		dataType: boolean
+		isHidden
+		lineageTag: 95b2bca7-9c28-46bb-bea1-7535a9d66441
+		summarizeBy: none
+		sourceColumn: Atrasado
+
+	column Nota
+		dataType: int64
+		isHidden
+		lineageTag: 7c7ee644-5265-4d6a-993d-de2d079e0d0a
+		summarizeBy: none
+		sourceColumn: Nota
+
+	partition Vendas = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(File.Contents(PastaDados & "\fato_vendas.parquet")),
+				    Colunas = Table.SelectColumns(Fonte, {"pedido_id", "data", "cliente_sk", "produto_sk", "vendedor_sk", "status", "preco", "frete", "atrasado", "nota"}),
+				    Nomes = Table.RenameColumns(Colunas, {{"pedido_id", "Pedido ID"}, {"data", "Data"}, {"cliente_sk", "Cliente SK"}, {"produto_sk", "Produto SK"}, {"vendedor_sk", "Vendedor SK"}, {"status", "Status"}, {"preco", "Preço"}, {"frete", "Frete"}, {"atrasado", "Atrasado"}, {"nota", "Nota"}})
+				in
+				    Nomes
+

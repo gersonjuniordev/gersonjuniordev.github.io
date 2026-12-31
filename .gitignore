@@ -1,0 +1,10 @@
+.venv/
+dados_brutos/
+graft/
+__pycache__/
+.pytest_cache/
+*.duckdb
+*.duckdb.wal
+.pbi/
+image-c42e19bd.png
+.playwright-mcp/

@@ -1,0 +1,24 @@
+table Turnos
+	lineageTag: b209aad0-571e-4940-b747-1cd4182986b2
+
+	column Turno
+		dataType: string
+		isHidden
+		lineageTag: 45d5ed9a-bd80-4c3f-b536-61f873b91687
+		summarizeBy: none
+		sourceColumn: Turno
+
+	column Horário
+		dataType: string
+		lineageTag: 8f2f9828-5b38-41b3-a799-5190fec96d3c
+		summarizeBy: none
+		sourceColumn: Horário
+
+	partition Turnos = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(type table [Turno = text, #"Horário" = text], {{"A", "A (6h às 14h)"}, {"B", "B (14h às 22h)"}, {"C", "C (22h às 6h)"}})
+				in
+				    Fonte
+

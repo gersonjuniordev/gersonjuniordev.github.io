@@ -1,0 +1,37 @@
+equipamento_id,tag,tipo,frente,ano_fabricacao
+1,CM-001,Caminhão fora de estrada,Britagem,2021
+2,CM-002,Caminhão fora de estrada,Frente Sul,2020
+3,CM-003,Caminhão fora de estrada,Britagem,2017
+4,CM-004,Caminhão fora de estrada,Britagem,2024
+5,CM-005,Caminhão fora de estrada,Frente Sul,2019
+6,CM-006,Caminhão fora de estrada,Britagem,2016
+7,CM-007,Caminhão fora de estrada,Britagem,2023
+8,CM-008,Caminhão fora de estrada,Frente Norte,2015
+9,CM-009,Caminhão fora de estrada,Frente Norte,2023
+10,CM-010,Caminhão fora de estrada,Frente Norte,2020
+11,CM-011,Caminhão fora de estrada,Frente Norte,2015
+12,CM-012,Caminhão fora de estrada,Britagem,2014
+13,CM-013,Caminhão fora de estrada,Britagem,2018
+14,CM-014,Caminhão fora de estrada,Frente Norte,2014
+15,CM-015,Caminhão fora de estrada,Frente Sul,2015
+16,CM-016,Caminhão fora de estrada,Britagem,2019
+17,CM-017,Caminhão fora de estrada,Frente Norte,2024
+18,CM-018,Caminhão fora de estrada,Britagem,2019
+19,CM-019,Caminhão fora de estrada,Frente Norte,2022
+20,CM-020,Caminhão fora de estrada,Frente Sul,2024
+21,CM-021,Escavadeira,Britagem,2023
+22,CM-022,Escavadeira,Frente Norte,2020
+23,CM-023,Escavadeira,Frente Sul,2018
+24,CM-024,Escavadeira,Frente Norte,2019
+25,CM-025,Escavadeira,Britagem,2016
+26,CM-026,Escavadeira,Frente Norte,2019
+27,CM-027,Escavadeira,Britagem,2018
+28,CM-028,Escavadeira,Frente Sul,2016
+29,CM-029,Pá carregadeira,Frente Sul,2024
+30,CM-030,Pá carregadeira,Frente Sul,2014
+31,CM-031,Pá carregadeira,Frente Sul,2015
+32,CM-032,Pá carregadeira,Frente Sul,2016
+33,CM-033,Pá carregadeira,Frente Sul,2024
+34,CM-034,Pá carregadeira,Britagem,2021
+35,CM-035,Pá carregadeira,Britagem,2023
+36,CM-036,Pá carregadeira,Britagem,2016

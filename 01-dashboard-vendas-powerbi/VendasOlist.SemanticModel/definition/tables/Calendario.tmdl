@@ -1,0 +1,45 @@
+table Calendario
+	lineageTag: 39ae4309-087d-4ca8-9f1a-0e827ea3f7d5
+	dataCategory: Time
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: fac6be3e-ab45-4a35-a2e9-18be3d77d64f
+		summarizeBy: none
+		sourceColumn: Data
+
+	column Ano
+		dataType: int64
+		lineageTag: ecf849e0-0aa3-4b50-b961-0f962ba11fab
+		summarizeBy: none
+		sourceColumn: Ano
+
+	column Mês
+		dataType: dateTime
+		formatString: mmm/yy
+		lineageTag: 16541fd1-bd24-4348-bcfe-825cac76fc83
+		summarizeBy: none
+		sourceColumn: Mês
+
+	column Trimestre
+		dataType: string
+		lineageTag: 033c946c-86cf-4a59-a681-014378a19392
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+	partition Calendario = m
+		mode: import
+		source =
+				let
+				    Inicio = #date(2017, 1, 1),
+				    Fim = #date(2018, 12, 31),
+				    Dias = List.Dates(Inicio, Duration.Days(Fim - Inicio) + 1, #duration(1, 0, 0, 0)),
+				    Tabela = Table.FromList(Dias, Splitter.SplitByNothing(), type table [Data = date]),
+				    Ano = Table.AddColumn(Tabela, "Ano", each Date.Year([Data]), Int64.Type),
+				    Mes = Table.AddColumn(Ano, "Mês", each Date.StartOfMonth([Data]), type date),
+				    Trimestre = Table.AddColumn(Mes, "Trimestre", each "T" & Text.From(Date.QuarterOfYear([Data])), type text)
+				in
+				    Trimestre
+

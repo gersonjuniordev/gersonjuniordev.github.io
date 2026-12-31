@@ -1,0 +1,21 @@
+figure.facecolor: white
+figure.dpi: 130
+figure.constrained_layout.use: True
+axes.facecolor: white
+axes.edgecolor: d0d0d0
+axes.spines.top: False
+axes.spines.right: False
+axes.grid: True
+axes.axisbelow: True
+axes.titlelocation: left
+axes.titlesize: 12
+axes.titleweight: bold
+axes.titlecolor: 191919
+axes.labelcolor: 666666
+axes.prop_cycle: cycler('color', ['257de0', 'f47230', '00b894', 'f2a600', 'ee7fac'])
+grid.color: ececec
+xtick.color: 666666
+ytick.color: 666666
+lines.linewidth: 2
+legend.frameon: False
+font.size: 9.5

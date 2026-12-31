@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "TelemetriaFrota"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "30677fd1-8173-488c-8ec3-eea5d5f8a107"
+  }
+}

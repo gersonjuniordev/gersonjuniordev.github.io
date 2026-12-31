@@ -1,0 +1,100 @@
+table Jornadas
+	lineageTag: 77d85bb6-418f-4a12-a97f-603d7e896d7a
+
+	/// Exposição: base de todas as taxas.
+	measure 'Horas operadas' = SUM(Jornadas[Horas])
+		formatString: #,0
+		lineageTag: 6d3ffb59-51fa-48c8-8413-4cc4950bc153
+
+	/// Motor ligado sem produzir.
+	measure '% ociosidade' = DIVIDE(SUM(Jornadas[Ociosas]), [Horas operadas])
+		formatString: 0.0%
+		lineageTag: 4c657bc6-8bfc-49e2-8cc3-344b1fa894c5
+
+	/// Consumo médio de diesel.
+	measure 'Litros por hora' = DIVIDE(SUM(Jornadas[Litros]), [Horas operadas])
+		formatString: 0.0
+		lineageTag: 31ec40dc-cf25-41a3-bb77-423a50f4a811
+
+	/// Operadores com mais que o dobro da taxa da frota no período.
+	measure 'Operadores críticos' =
+			VAR TaxaFrota = CALCULATE([Eventos por 1.000 h], ALL(Operadores))
+			RETURN
+				COUNTROWS(FILTER(VALUES(Operadores[Operador ID]), [Eventos por 1.000 h] > 2 * TaxaFrota)) + 0
+		formatString: 0
+		lineageTag: a138f606-5bc5-4d69-9b0b-81167bcd3e75
+
+	column 'Jornada ID'
+		dataType: int64
+		isHidden
+		lineageTag: 27e642f6-606f-4468-9d9e-41399f690205
+		summarizeBy: none
+		sourceColumn: Jornada ID
+
+	column Data
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: c35a5b06-4e68-4c57-9383-9076cd0fd639
+		summarizeBy: none
+		sourceColumn: Data
+
+	column Turno
+		dataType: string
+		isHidden
+		lineageTag: 01fd6885-9d1f-47ab-87f3-bae4351368ea
+		summarizeBy: none
+		sourceColumn: Turno
+
+	column 'Equipamento ID'
+		dataType: int64
+		isHidden
+		lineageTag: 04b7ec31-a361-44c2-b46a-034c036c5b22
+		summarizeBy: none
+		sourceColumn: Equipamento ID
+
+	column 'Operador ID'
+		dataType: int64
+		isHidden
+		lineageTag: 2f97c9f0-cf58-44ad-b9c1-84efd38670f5
+		summarizeBy: none
+		sourceColumn: Operador ID
+
+	column Horas
+		dataType: double
+		isHidden
+		lineageTag: 8fdac3e0-469d-4bc5-a0f7-c13c2752acee
+		summarizeBy: none
+		sourceColumn: Horas
+
+	column Ociosas
+		dataType: double
+		isHidden
+		lineageTag: 58131ed8-860b-4196-959f-5b5c3127e19e
+		summarizeBy: none
+		sourceColumn: Ociosas
+
+	column Km
+		dataType: double
+		isHidden
+		lineageTag: 3a65a0f5-5edb-4efa-82c4-2a506aa488c3
+		summarizeBy: none
+		sourceColumn: Km
+
+	column Litros
+		dataType: double
+		isHidden
+		lineageTag: 31495edf-dffa-4a74-b19b-b2936cb3d90f
+		summarizeBy: none
+		sourceColumn: Litros
+
+	partition Jornadas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.PromoteHeaders(Csv.Document(File.Contents(PastaDados & "\jornadas.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Fonte, {{"jornada_id", Int64.Type}, {"data", type date}, {"turno", type text}, {"equipamento_id", Int64.Type}, {"operador_id", Int64.Type}, {"horas_operadas", type number}, {"horas_ociosas", type number}, {"km", type number}, {"litros", type number}}, "en-US"),
+				    Nomes = Table.RenameColumns(Tipos, {{"jornada_id", "Jornada ID"}, {"data", "Data"}, {"turno", "Turno"}, {"equipamento_id", "Equipamento ID"}, {"operador_id", "Operador ID"}, {"horas_operadas", "Horas"}, {"horas_ociosas", "Ociosas"}, {"km", "Km"}, {"litros", "Litros"}})
+				in
+				    Nomes
+

@@ -1,0 +1,9 @@
+role 'Gerente regional'
+	modelPermission: read
+
+	tablePermission Clientes = Clientes[UF do cliente] IN CALCULATETABLE(VALUES(Acesso[UF]), Acesso[Email] = USERPRINCIPALNAME())
+
+	tablePermission Acesso = Acesso[Email] = USERPRINCIPALNAME()
+
+	annotation PBI_Id = 042b4cf64ea643d0b81a3db26afe09b9
+

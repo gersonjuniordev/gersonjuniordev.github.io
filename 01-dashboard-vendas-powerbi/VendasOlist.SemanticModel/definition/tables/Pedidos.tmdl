@@ -1,0 +1,96 @@
+table Pedidos
+	lineageTag: c89b10b5-9f13-480e-89e2-19bf1a29cb7e
+
+	/// Uma linha por pedido entregue.
+	measure 'Pedidos entregues' = COUNTROWS(Pedidos)
+		formatString: #,0
+		lineageTag: 7f069215-b149-4105-9f73-023975226b38
+
+	/// Da compra até a entrega.
+	measure 'Prazo médio (dias)' = AVERAGE(Pedidos[Dias de entrega])
+		formatString: 0.0
+		lineageTag: be84e248-39dd-4fe0-ab54-e0d297cc858f
+
+	/// Entregues depois da data prometida, entre os que têm data de entrega.
+	measure '% com atraso' = DIVIDE(CALCULATE(COUNTROWS(Pedidos), Pedidos[Dias de atraso] > 0), CALCULATE(COUNTROWS(Pedidos), NOT ISBLANK(Pedidos[Dias de atraso])))
+		formatString: 0.0%
+		lineageTag: b6e2a904-1c56-4a13-b841-7e3024b211ba
+
+	/// Avaliação de 1 a 5, uma por pedido.
+	measure 'Nota média' = AVERAGE(Pedidos[Nota])
+		formatString: 0.00
+		lineageTag: a3c9c264-fbd4-478c-8ea2-a7aebe7f3b0e
+
+	column 'Pedido ID'
+		dataType: string
+		isHidden
+		lineageTag: 46a26368-fae2-44bd-a04b-7619db41b89f
+		summarizeBy: none
+		sourceColumn: Pedido ID
+
+	column Data
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: df96b741-84a8-4462-816a-f77629a5ed7a
+		summarizeBy: none
+		sourceColumn: Data
+
+	column UF
+		dataType: string
+		isHidden
+		lineageTag: 189e4cc1-4a81-4f2e-88a3-57be0dbb556f
+		summarizeBy: none
+		sourceColumn: UF
+
+	column 'Dias de entrega'
+		dataType: int64
+		isHidden
+		lineageTag: e7efc497-bd19-47df-b498-8e42091d00de
+		summarizeBy: none
+		sourceColumn: Dias de entrega
+
+	column 'Dias de atraso'
+		dataType: int64
+		isHidden
+		lineageTag: 73c091cc-3a30-423c-b371-70c05f02a5c0
+		summarizeBy: none
+		sourceColumn: Dias de atraso
+
+	column 'Situação da entrega'
+		dataType: string
+		lineageTag: 95e63265-c0b9-461b-bdf1-d898e67f9e6d
+		summarizeBy: none
+		sourceColumn: Situação da entrega
+
+	column Nota
+		dataType: double
+		isHidden
+		lineageTag: 53af56a8-fe9b-4c85-b6c8-858de6aa77f0
+		summarizeBy: none
+		sourceColumn: Nota
+
+	partition Pedidos = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.PromoteHeaders(Csv.Document(File.Contents(PastaDados & "\olist_orders.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    // Fora daqui, os meses das pontas estão incompletos e distorceriam a tendência
+				    Entregues = Table.SelectRows(Fonte, each [order_status] = "delivered" and [order_purchase_timestamp] >= "2017-01-01" and [order_purchase_timestamp] < "2018-09-01"),
+				    // Entrega vazia vira nulo antes da conversão de tipo
+				    Vazios = Table.ReplaceValue(Entregues, "", null, Replacer.ReplaceValue, {"order_delivered_customer_date"}),
+				    Tipos = Table.TransformColumnTypes(Vazios, {{"order_purchase_timestamp", type datetime}, {"order_delivered_customer_date", type datetime}, {"order_estimated_delivery_date", type datetime}}, "en-US"),
+				    SoData = Table.TransformColumns(Tipos, {{"order_purchase_timestamp", DateTime.Date, type date}, {"order_delivered_customer_date", DateTime.Date, type date}, {"order_estimated_delivery_date", DateTime.Date, type date}}),
+				    Clientes = Table.SelectColumns(Table.PromoteHeaders(Csv.Document(File.Contents(PastaDados & "\olist_customers.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]), {"customer_id", "customer_state"}),
+				    ComCliente = Table.Join(SoData, "customer_id", Table.PrefixColumns(Clientes, "c"), "c.customer_id", JoinKind.LeftOuter),
+				    // Há pedidos com mais de uma avaliação: usa a média para manter uma linha por pedido
+				    Notas = Table.Group(Table.TransformColumnTypes(Table.PromoteHeaders(Csv.Document(File.Contents(PastaDados & "\olist_order_reviews.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]), {{"review_score", Int64.Type}}), {"order_id"}, {{"Nota", each List.Average([review_score]), type number}}),
+				    ComNota = Table.Join(ComCliente, "order_id", Table.PrefixColumns(Notas, "n"), "n.order_id", JoinKind.LeftOuter),
+				    Dias = Table.AddColumn(ComNota, "Dias de entrega", each Duration.Days([order_delivered_customer_date] - [order_purchase_timestamp]), Int64.Type),
+				    Atraso = Table.AddColumn(Dias, "Dias de atraso", each Duration.Days([order_delivered_customer_date] - [order_estimated_delivery_date]), Int64.Type),
+				    Faixa = Table.AddColumn(Atraso, "Situação da entrega", each if [Dias de atraso] = null then "Sem data" else if [Dias de atraso] <= 0 then "No prazo" else if [Dias de atraso] <= 7 then "Até 7 dias de atraso" else "Mais de 7 dias de atraso", type text),
+				    Nomes = Table.RenameColumns(Faixa, {{"order_id", "Pedido ID"}, {"order_purchase_timestamp", "Data"}, {"c.customer_state", "UF"}, {"n.Nota", "Nota"}}),
+				    Final = Table.SelectColumns(Nomes, {"Pedido ID", "Data", "UF", "Dias de entrega", "Dias de atraso", "Situação da entrega", "Nota"})
+				in
+				    Final
+

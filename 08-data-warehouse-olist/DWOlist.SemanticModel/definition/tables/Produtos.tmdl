@@ -1,0 +1,26 @@
+table Produtos
+	lineageTag: aca4e440-04eb-402a-b50e-fca47573b472
+
+	column 'Produto SK'
+		dataType: int64
+		isHidden
+		lineageTag: 007d118c-f405-4607-8d4b-cc8b1f3402ee
+		summarizeBy: none
+		sourceColumn: Produto SK
+
+	column Categoria
+		dataType: string
+		lineageTag: ae23b3ed-75c6-4a62-b627-4244387ed21d
+		summarizeBy: none
+		sourceColumn: Categoria
+
+	partition Produtos = m
+		mode: import
+		source =
+				let
+				    Fonte = Parquet.Document(File.Contents(PastaDados & "\dim_produto.parquet")),
+				    Colunas = Table.SelectColumns(Fonte, {"produto_sk", "categoria"}),
+				    Nomes = Table.RenameColumns(Colunas, {{"produto_sk", "Produto SK"}, {"categoria", "Categoria"}})
+				in
+				    Nomes
+

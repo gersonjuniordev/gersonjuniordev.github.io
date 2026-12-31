@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerson José de Oliveira Junior | Data Analyst e Business Intelligence</title>
+<meta name="description" content="Portfólio de Gerson José de Oliveira Junior, analista de dados e BI em Minas Gerais. Dez projetos com SQL, Power BI, Python, ETL e BigQuery.">
+<link rel="canonical" href="https://gersonjuniordev.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://gersonjuniordev.github.io/">
+<meta property="og:title" content="Gerson José de Oliveira Junior | Data Analyst e Business Intelligence">
+<meta property="og:description" content="Dez projetos com SQL, Power BI, Python, ETL e BigQuery.">
+<meta property="og:image" content="https://gersonjuniordev.github.io/site/compartilhar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc20e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc20e'/%3E%3Cpath d='M4 23l7-6 6 4 11-13' fill='none' stroke='%2315181b' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--amarelo:#ffc20e;--tinta:#15181b;--papel:#fff;--cinza:#eef0f1;--linha:#cfd4d7;--suave:#535b61;--margem:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.6 Archivo,system-ui,sans-serif;color:var(--tinta);background:var(--papel)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+h1,h2,h3{font-stretch:112%;font-weight:750;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4.4vw,3.2rem)}
+.pular{position:absolute;left:-999px}.pular:focus{left:12px;top:12px;z-index:9;background:var(--tinta);color:#fff;padding:10px 16px}
+
+.topo{position:sticky;top:0;z-index:5;background:var(--amarelo);display:flex;justify-content:space-between;align-items:center;gap:20px;padding:0 var(--margem);min-height:64px}
+.topo>a{font-weight:700;text-decoration:none;white-space:nowrap}
+.topo nav{display:flex;gap:clamp(14px,2.5vw,32px)}
+.topo nav a{text-decoration:none;padding:12px 0;border-bottom:3px solid transparent}
+.topo nav a:hover{border-color:var(--tinta)}
+
+.hero{background:var(--amarelo);overflow:hidden}
+.apresenta{display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,25vw,340px);gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(28px,5vh,64px) var(--margem) 0}
+.hero h1{font-size:clamp(2.35rem,6.3vw,5.4rem);font-weight:800;line-height:.98;letter-spacing:-.035em}
+.cargo{font-size:clamp(1.1rem,2vw,1.5rem);font-weight:650;margin-top:22px}
+.intro{max-width:56ch;margin-top:10px;font-size:clamp(1.05rem,1.4vw,1.2rem)}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.botao{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid var(--tinta);font-weight:650;text-decoration:none}
+.botao.cheio,.botao:hover{background:var(--tinta);color:#fff}
+.botao.cheio:hover{background:transparent;color:var(--tinta)}
+.foto{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:6px solid var(--tinta)}
+.grafico{position:relative;margin-top:clamp(12px,3vh,36px)}
+.grafico svg{display:block;width:100%;height:clamp(210px,31vh,320px);touch-action:pan-y}
+.grafico text{font:600 14px Archivo,sans-serif;fill:var(--tinta)}
+.linha{fill:none;stroke:var(--tinta);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.area{fill:var(--tinta);opacity:.1}
+.legenda{padding:10px var(--margem) 22px;font-size:.95rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px}
+.legenda output{font-weight:700;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:no-preference){
+ .linha{stroke-dasharray:1;animation:tracar 2.2s cubic-bezier(.6,0,.2,1) both}
+ .area,.marca{animation:surgir .6s 1.7s both}
+ @keyframes tracar{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ @keyframes surgir{from{opacity:0}}
+}
+
+.secao{padding:clamp(56px,9vw,120px) var(--margem)}
+.cabeca{display:grid;gap:14px;margin-bottom:clamp(26px,4vw,48px)}
+.cabeca p{max-width:62ch;color:var(--suave)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.filtros button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;background:none;border:2px solid var(--linha);color:var(--tinta);cursor:pointer}
+.filtros button:hover{border-color:var(--tinta)}
+.filtros button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(24px,3.5vw,56px)}
+.projeto[hidden]{display:none}
+.projeto{display:flex;flex-direction:column;gap:20px;scroll-margin-top:90px}
+.projeto:target h3{background:var(--amarelo);box-shadow:0 0 0 8px var(--amarelo)}
+.midia{display:block;width:100%;aspect-ratio:1316/760;padding:0;border:1px solid var(--linha);background:#fff;overflow:hidden}
+button.midia{cursor:zoom-in}
+.midia img{width:100%;height:100%;object-fit:contain;transition:transform .35s}
+button.midia:hover img{transform:scale(1.025)}
+.codigo{background:var(--tinta);color:#dfe4e7;padding:clamp(16px,2.4vw,30px);font:400 clamp(.72rem,1.08vw,.95rem)/1.55 ui-monospace,Consolas,monospace;overflow:auto}
+.codigo b{color:var(--amarelo);font-weight:600}.codigo span{color:#a3adb3}
+.nome{color:var(--suave);font-weight:600}
+.projeto h3{font-size:clamp(1.35rem,2.2vw,1.8rem);margin:4px 0 12px}
+.ferr{margin-top:12px;font-weight:650}
+.seta{display:inline-block;padding:10px 0;font-weight:650}
+.destaque{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,3.5vw,56px);align-items:center}
+.destaque h3{font-size:clamp(1.6rem,3vw,2.5rem)}
+
+.mercado{background:var(--cinza)}
+table{width:100%;border-collapse:collapse}
+.demanda thead th{font-size:.92rem;font-weight:600;color:var(--suave);text-align:left;padding-bottom:10px}
+.demanda tbody tr{border-top:1px solid var(--linha)}
+.demanda tbody th{text-align:left;font-weight:700;width:12.5rem;padding:13px 16px 13px 0}
+.barra{width:46%;padding:9px 24px 9px 0}
+.barra span{display:flex;align-items:center;justify-content:flex-end;height:30px;width:calc(var(--v)*1.36%);min-width:3.4rem;background:var(--amarelo);padding-right:9px;font-variant-numeric:tabular-nums}
+.onde{font-size:1rem}.onde a{white-space:nowrap}
+.nota{margin-top:22px;color:var(--suave);font-size:.97rem;max-width:75ch}
+
+.trajeto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(32px,6vw,96px)}
+.trajeto .sobre p+p{margin-top:14px}.trajeto .sobre h2{margin-bottom:22px}
+.cargos{list-style:none;padding:0}
+.cargos li{padding:22px 0;border-top:2px solid var(--tinta)}
+.cargos h3{font-size:1.3rem}
+.cargos .quando{color:var(--suave);margin:4px 0 8px}
+.estudos{margin-top:18px}
+.estudos h3{font-size:1.3rem;margin-bottom:8px}
+.estudos ul{padding-left:1.1em}
+
+.contato{background:var(--tinta);color:#fff}
+.contato :focus-visible{outline-color:var(--amarelo)}
+.contato p{max-width:52ch;margin:18px 0 28px;font-size:1.15rem}
+.contato .botao{border-color:var(--amarelo)}
+.contato .botao.cheio,.contato .botao:hover{background:var(--amarelo);color:var(--tinta)}
+.contato .botao.cheio:hover{background:transparent;color:#fff}
+
+dialog{width:min(96vw,1400px);max-width:none;max-height:96dvh;margin:auto;padding:0;border:0;background:#fff;overflow:auto}
+dialog::backdrop{background:rgb(21 24 27/.88)}
+dialog form{position:sticky;top:0;display:flex;justify-content:flex-end;background:#fff;z-index:1}
+dialog button{font:inherit;font-weight:650;min-height:48px;padding:0 22px;border:0;background:var(--tinta);color:#fff;cursor:pointer}
+dialog img{width:100%}
+dialog div{display:grid;gap:12px;overflow-x:auto}
+
+@media (max-width:860px){
+ .lista,.trajeto,.destaque{grid-template-columns:minmax(0,1fr)}
+ .demanda thead{position:absolute;left:-999px}
+ .demanda tr{display:grid;grid-template-columns:minmax(0,8.6rem) minmax(0,1fr);align-items:center;padding:10px 0}
+ .demanda tbody th,.barra,.onde{width:auto;padding:4px 0}.onde{grid-column:1/-1}
+}
+@media (max-width:620px){
+ .topo>a{display:none}.topo nav{width:100%;justify-content:space-between;gap:8px;font-size:clamp(.82rem,3.9vw,1rem)}
+ .apresenta{grid-template-columns:1fr;gap:20px}
+ .foto{width:132px;order:-1;border-width:4px}
+ .acoes .botao{flex:1 1 auto;justify-content:center}.acoes .cheio{flex-basis:100%}
+ dialog img{min-width:820px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.midia img{transition:none}}
+</style>
+</head>
+<body>
+<a class="pular" href="#projetos">Pular para os projetos</a>
+<header class="topo">
+  <a href="#inicio">Gerson Oliveira Junior</a>
+  <nav aria-label="Principal"><a href="#projetos">Projetos</a><a href="#competencias">Competências</a><a href="#trajetoria">Trajetória</a><a href="#contato">Contato</a></nav>
+</header>
+<main>
+  <section class="hero" id="inicio">
+    <div class="apresenta">
+      <div>
+        <h1>Gerson José de Oliveira Junior</h1>
+        <p class="cargo">Data Analyst e Business Intelligence</p>
+        <p class="intro">Transformo dados de operação em indicadores que orientam decisões, com SQL, Power BI e Python. Venho da telemetria de frota na mineração.</p>
+        <div class="acoes"><a class="botao cheio" href="#projetos">Ver os 10 projetos</a><a class="botao" href="https://www.linkedin.com/in/gersonjuniordev/">LinkedIn</a><a class="botao" href="https://github.com/gersonjuniordev">GitHub</a></div>
+      </div>
+      <img class="foto" src="site/gerson.webp" width="520" height="520" alt="Foto de Gerson José de Oliveira Junior">
+    </div>
+    <div class="grafico">
+      <svg id="juro" role="img" aria-label="Juro real do Brasil de dezembro de 2015 a novembro de 2026: mínimo de -4,4% em julho de 2021 e máximo de 10,8% em fevereiro de 2026"></svg>
+      <p class="legenda"><span>Juro real do Brasil, em % ao ano. Dados do Banco Central, tratados no <a href="#p04">projeto de ETL</a>.</span><output id="leitura"></output></p>
+    </div>
+  </section>
+
+  <section class="secao" id="projetos">
+    <div class="cabeca">
+      <h2>Projetos</h2>
+      <p>Cada título é o que a análise descobriu. O código, as decisões e os limites de cada uma estão no GitHub.</p>
+      <div class="filtros" role="group" aria-label="Filtrar por ferramenta">
+        <button type="button" data-f="" aria-pressed="true">Todos</button><button type="button" data-f="powerbi" aria-pressed="false">Power BI</button><button type="button" data-f="sql" aria-pressed="false">SQL</button><button type="button" data-f="python" aria-pressed="false">Python</button><button type="button" data-f="etl" aria-pressed="false">ETL</button><button type="button" data-f="bigquery" aria-pressed="false">BigQuery</button>
+      </div>
+    </div>
+    <div class="lista">
+      <article class="projeto destaque" id="p08" data-f="sql python powerbi etl">
+        <button class="midia" type="button" data-imgs='[[&quot;site/08-painel.webp&quot;, &quot;Painel de desempenho comercial: receita de R$ 13,6 milhões, tabela mensal, Pareto por categoria e atraso por mês&quot;]]' aria-label="Ampliar imagem: Data warehouse com BI seguro"><img src="site/08-painel.webp" alt="Painel de desempenho comercial: receita de R$ 13,6 milhões, tabela mensal, Pareto por categoria e atraso por mês" width="1316" height="760" decoding="async"></button>
+        <div class="texto">
+          <p class="nome">Data warehouse com BI seguro</p>
+          <h3>Nove testes barram o dado errado antes de ele chegar ao painel</h3>
+          <p>Vendas de um marketplace em camadas bronze, silver e gold, conciliadas ao centavo com a origem. No Power BI, cada gerente vê só a sua região.</p>
+          <p class="ferr">SQL, Python, Power BI, DAX, RLS</p>
+          <a class="seta" href="https://github.com/gersonjuniordev/gersonjuniordev.github.io/tree/main/08-data-warehouse-olist" aria-label="Ver o projeto Data warehouse com BI seguro no GitHub">Ver código e análise</a>
+        </div>
+      </article>
+      <article class="projeto" id="p07" data-f="powerbi">
+        <button class="midia" type="button" data-imgs='[[&quot;site/07-seguranca.webp&quot;, &quot;Painel de segurança da frota: eventos por mil horas, por turno, tipo e hora do dia&quot;], [&quot;site/07-operacao.webp&quot;, &quot;Painel de operadores e produtividade da frota&quot;]]' aria-label="Ampliar imagem: Telemetria e segurança de frota"><img src="site/07-seguranca.webp" alt="Painel de segurança da frota: eventos por mil horas, por turno, tipo e hora do dia" width="1316" height="760" loading=lazy decoding="async"></button>
+        <div class="texto">
+          <p class="nome">Telemetria e segurança de frota</p>
+          <h3>A fadiga é 2,4 vezes maior no turno da noite</h3>
+          <p>Eventos de fadiga, distração e celular medidos por mil horas operadas, para comparar turnos e operadores de forma justa. Dados fictícios.</p>
+          <p class="ferr">Power BI, DAX, Power Query</p>
+          <a class="seta" href="https://github.com/gersonjuniordev/gersonjuniordev.github.io/tree/main/07-telemetria-frota-powerbi" aria-label="Ver o projeto Telemetria e segurança de frota no GitHub">Ver código e análise</a>
+        </div>
+      </article>
+      <article class="projeto" id="p01" data-f="powerbi">
+        <button class="midia" type="button" data-imgs='[[&quot;site/01-entregas.webp&quot;, &quot;Painel de entregas: percentual de atraso por mês e UF e nota média por situação da entrega&quot;], [&quot;site/01-vendas.webp&quot;, &quot;Painel de vendas: receita por mês, categoria e região&quot;]]' aria-label="Ampliar imagem: Painel de vendas de marketplace"><img src="site/01-entregas.webp" alt="Painel de entregas: percentual de atraso por mês e UF e nota média por situação da entrega" width="1316" height="760" loading=lazy decoding="async"></button>
+        <div class="texto">
+          <p class="nome">Painel de vendas de marketplace</p>
+          <h3>Atraso de mais de 7 dias derruba a nota de 4,29 para 1,70</h3>
+          <p>96 mil pedidos analisados para achar o que derruba a avaliação do cliente. O problema está no prazo, e o Nordeste é o mais afetado.</p>
+          <p class="ferr">Power BI, Power Query, DAX</p>
+          <a class="seta" href="https://github.com/gersonjuniordev/gersonjuniordev.github.io/tree/main/01-dashboard-vendas-powerbi" aria-label="Ver o projeto Painel de vendas de marketplace no GitHub">Ver código e análise</a>
+        </div>
+      </article>
+      <article class="projeto" id="p06" data-f="sql bigquery python">
+        <button class="midia" type="button" data-imgs='[[&quot;site/06-cohort.webp&quot;, &quot;Mapa de calor da retenção mensal de clientes por mês da primeira compra&quot;]]' aria-label="Ampliar imagem: Retenção e segmentação de clientes"><img src="site/06-cohort.webp" alt="Mapa de calor da retenção mensal de clientes por mês da primeira compra" width="1300" height="975" loading=lazy decoding="async"></button>
+        <div class="texto">
+          <p class="nome">Retenção e segmentação de clientes</p>
+          <h3>Um quarto dos clientes gera 69% da receita</h3>
+          <p>Cohort e RFM em SQL do BigQuery, com tabelas particionadas e clusterizadas, sobre dois anos de vendas de um varejista britânico.</p>
+          <p class="ferr">BigQuery SQL, Python</p>
+          <a class="seta" href="https://github.com/gersonjuniordev/gersonjuniordev.github.io/tree/main/06-bigquery-cohort-rfm" aria-label="Ver o projeto Retenção e segmentação de clientes no GitHub">Ver código e análise</a>
+        </div>
+      </article>
+      <article class="projeto" id="p09" data-f="python">
+        <button class="midia" type="button" data-imgs='[[&quot;site/09-efeito.webp&quot;, &quot;Efeito de cada campanha sobre visitas, conversão e gasto, com intervalos de confiança de 95%&quot;]]' aria-label="Ampliar imagem: Teste A/B de e-mail marketing"><img src="site/09-efeito.webp" alt="Efeito de cada campanha sobre visitas, conversão e gasto, com intervalos de confiança de 95%" width="1430" height="416" loading=lazy decoding="async"></button>
+        <div class="texto">
+          <p class="nome">Teste A/B de e-mail marketing</p>
+          <h3>A campanha certa rende US$ 0,77 a mais por cliente</h3>
+          <p>64 mil clientes, três grupos e uma decisão. Inclui checagem do sorteio, poder do teste, correção de Holm e bootstrap.</p>
+          <p class="ferr">Python, Estatística</p>
+          <a class="seta" href="https://github.com/gersonjuniordev/gersonjuniordev.github.io/tree/main/09-teste-ab-email" aria-label="Ver o projeto Teste A/B de e-mail marketing no GitHub">Ver código e análise</a>
+        </div>
+      </article>
+      <article class="projeto" id="p10" data-f="python">
+        <button class="midia" type="button" data-imgs='[[&quot;site/10-lucro.webp&quot;, &quot;Curva de lucro da campanha de retenção conforme o tamanho do público abordado&quot;]]' aria-label="Ampliar imagem: Churn com impacto financeiro"><img src="site/10-lucro.webp" alt="Curva de lucro da campanha de retenção conforme o tamanho do público abordado" width="1105" height="520" loading=lazy decoding="async"></button>
+        <div class="texto">
+          <p class="nome">Churn com impacto financeiro</p>
+          <h3>Oferecer desconto a todos dá prejuízo. Mirar 26% da base dá lucro</h3>
+          <p>Um modelo de risco calibrado e convertido em dinheiro, com teste de sensibilidade das premissas de custo e eficácia.</p>
+          <p class="ferr">Python, scikit-learn</p>
+          <a class="seta" href="https://github.com/gersonjuniordev/gersonjuniordev.github.io/tree/main/10-churn-impacto-financeiro" aria-label="Ver o projeto Churn com impacto financeiro no GitHub">Ver código e análise</a>
+        </div>
+      </article>
+      <article class="projeto" id="p05" data-f="etl python sql">
+        <button class="midia" type="button" data-imgs='[[&quot;site/05-demanda.webp&quot;, &quot;Percentual das vagas que citam cada competência&quot;]]' aria-label="Ampliar imagem: Radar de vagas de dados"><img src="site/05-demanda.webp" alt="Percentual das vagas que citam cada competência" width="1040" height="845" loading=lazy decoding="async"></button>
+        <div class="texto">
+          <p class="nome">Radar de vagas de dados</p>
+          <h3>SQL aparece em 73% das vagas. Power BI, em 66%</h3>
+          <p>Coleta e classificação de 203 vagas brasileiras por nível e ferramenta. É a fonte da seção de competências desta página.</p>
+          <p class="ferr">ETL, Python, SQL</p>
+          <a class="seta" href="https://github.com/gersonjuniordev/gersonjuniordev.github.io/tree/main/05-radar-vagas-de-dados" aria-label="Ver o projeto Radar de vagas de dados no GitHub">Ver código e análise</a>
+        </div>
+      </article>
+      <article class="projeto" id="p04" data-f="etl python sql">
+        <button class="midia" type="button" data-imgs='[[&quot;site/04-juro_real.webp&quot;, &quot;Selic, inflação e juro real de 2016 a 2026&quot;]]' aria-label="Ampliar imagem: ETL do Banco Central"><img src="site/04-juro_real.webp" alt="Selic, inflação e juro real de 2016 a 2026" width="1170" height="845" loading=lazy decoding="async"></button>
+        <div class="texto">
+          <p class="nome">ETL do Banco Central</p>
+          <h3>O juro real foi de -4,4% a 10,8% em menos de cinco anos</h3>
+          <p>Carga incremental da API do BCB, que pode rodar quantas vezes for preciso sem duplicar dados. Alimenta o gráfico do topo desta página.</p>
+          <p class="ferr">ETL, Python, SQL, API</p>
+          <a class="seta" href="https://github.com/gersonjuniordev/gersonjuniordev.github.io/tree/main/04-etl-indicadores-banco-central" aria-label="Ver o projeto ETL do Banco Central no GitHub">Ver código e análise</a>
+        </div>
+      </article>
+      <article class="projeto" id="p03" data-f="python">
+        <button class="midia" type="button" data-imgs='[[&quot;site/03-etanol_compensa.webp&quot;, &quot;Razão entre preço do etanol e da gasolina por UF&quot;]]' aria-label="Ampliar imagem: Preço dos combustíveis"><img src="site/03-etanol_compensa.webp" alt="Razão entre preço do etanol e da gasolina por UF" width="1040" height="910" loading=lazy decoding="async"></button>
+        <div class="texto">
+          <p class="nome">Preço dos combustíveis</p>
+          <h3>O etanol compensa em 10 das 27 unidades da federação</h3>
+          <p>Mais de um milhão de coletas da ANP, com etanol e gasolina comparados no mesmo posto e no mesmo dia.</p>
+          <p class="ferr">Python, pandas</p>
+          <a class="seta" href="https://github.com/gersonjuniordev/gersonjuniordev.github.io/tree/main/03-python-precos-combustiveis" aria-label="Ver o projeto Preço dos combustíveis no GitHub">Ver código e análise</a>
+        </div>
+      </article>
+      <article class="projeto destaque" id="p02" data-f="sql">
+        <pre class="midia codigo" tabindex="0" aria-label="Trecho da consulta de recompra"><span>-- customer_id muda a cada pedido.
+-- Quem identifica a pessoa é
+-- customer_unique_id.</span>
+<b>WITH</b> compras <b>AS</b> (
+  <b>SELECT</b> c.customer_unique_id,
+         <b>COUNT</b>(*) <b>AS</b> pedidos
+  <b>FROM</b> orders p
+  <b>JOIN</b> customers c <b>USING</b> (customer_id)
+  <b>WHERE</b> p.order_status = 'delivered'
+  <b>GROUP BY</b> 1
+)
+<b>SELECT</b> <b>LEAST</b>(pedidos, 4), <b>COUNT</b>(*)
+<b>FROM</b> compras <b>GROUP BY</b> 1;</pre>
+        <div class="texto">
+          <p class="nome">Dez perguntas de negócio em SQL</p>
+          <h3>97% dos clientes compraram uma única vez</h3>
+          <p>Pareto, recompra, frete, atraso e pagamento: dez perguntas de um gestor respondidas com CTEs e funções de janela.</p>
+          <p class="ferr">SQL</p>
+          <a class="seta" href="https://github.com/gersonjuniordev/gersonjuniordev.github.io/tree/main/02-sql-perguntas-de-negocio" aria-label="Ver o projeto Dez perguntas de negócio em SQL no GitHub">Ver código e análise</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="secao mercado" id="competencias">
+    <div class="cabeca">
+      <h2>O que o mercado pede e onde eu mostro</h2>
+      <p>Percentual de vagas brasileiras de dados que citam cada competência, com os projetos em que ela aparece.</p>
+    </div>
+    <table class="demanda">
+      <thead><tr><th scope="col">Competência</th><th scope="col">Vagas que pedem</th><th scope="col">Projetos</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">SQL</th><td class="barra"><span style="--v:73"><b>73%</b></span></td><td class="onde"><a href="#p02">Perguntas em SQL</a>, <a href="#p05">Radar de vagas</a>, <a href="#p06">Retenção</a>, <a href="#p08">Data warehouse</a></td></tr>
+        <tr><th scope="row">Power BI</th><td class="barra"><span style="--v:66"><b>66%</b></span></td><td class="onde"><a href="#p01">Vendas</a>, <a href="#p07">Telemetria</a>, <a href="#p08">Data warehouse</a></td></tr>
+        <tr><th scope="row">Python</th><td class="barra"><span style="--v:55"><b>55%</b></span></td><td class="onde"><a href="#p03">Combustíveis</a>, <a href="#p04">Banco Central</a>, <a href="#p05">Radar de vagas</a>, <a href="#p09">Teste A/B</a>, <a href="#p10">Churn</a></td></tr>
+        <tr><th scope="row">Estatística</th><td class="barra"><span style="--v:52"><b>52%</b></span></td><td class="onde"><a href="#p09">Teste A/B</a>, <a href="#p10">Churn</a></td></tr>
+        <tr><th scope="row">Modelagem de dados</th><td class="barra"><span style="--v:32"><b>32%</b></span></td><td class="onde"><a href="#p01">Vendas</a>, <a href="#p07">Telemetria</a>, <a href="#p08">Data warehouse</a></td></tr>
+        <tr><th scope="row">ETL</th><td class="barra"><span style="--v:26"><b>26%</b></span></td><td class="onde"><a href="#p04">Banco Central</a>, <a href="#p05">Radar de vagas</a>, <a href="#p08">Data warehouse</a></td></tr>
+        <tr><th scope="row">DAX</th><td class="barra"><span style="--v:17"><b>17%</b></span></td><td class="onde"><a href="#p01">Vendas</a>, <a href="#p07">Telemetria</a>, <a href="#p08">Data warehouse</a></td></tr>
+        <tr><th scope="row">Power Query</th><td class="barra"><span style="--v:13"><b>13%</b></span></td><td class="onde"><a href="#p01">Vendas</a>, <a href="#p07">Telemetria</a>, <a href="#p08">Data warehouse</a></td></tr>
+        <tr><th scope="row">BigQuery</th><td class="barra"><span style="--v:10"><b>10%</b></span></td><td class="onde"><a href="#p06">Retenção</a></td></tr>
+      </tbody>
+    </table>
+    <p class="nota">Fonte: 203 vagas publicadas na Gupy, coletadas em 31/12/2026 no <a href="#p05">radar de vagas</a>. Também trabalho com Excel avançado, Tableau e PostgreSQL.</p>
+  </section>
+
+  <section class="secao trajeto" id="trajetoria">
+    <div class="sobre">
+      <h2>Da operação para os dados</h2>
+      <p>Na mineração, tratei cerca de 2.500 eventos de telemetria por dia, como fadiga, distração e uso de celular, e montei os painéis que a operação acompanhava toda semana.</p>
+      <p>Automatizei a triagem desses alertas com Python, SQL e Excel e reduzi em 95% o tempo de tratativa.</p>
+      <p>A base em suporte de TI e em segurança do trabalho me ajuda a entender o problema antes de abrir o Power BI.</p>
+    </div>
+    <div>
+      <ul class="cargos">
+        <li><h3>Analista de Dados</h3><p class="quando">Colymar Engenharia, jun/2025 a jun/2026</p><p>Tratamento de dados de telemetria, painéis e KPIs em Power BI e Excel, consultas SQL e automações em Python.</p></li>
+        <li><h3>Assistente Administrativo III</h3><p class="quando">NC Mineração, mar/2024 a jun/2025</p><p>Coordenação das rotinas de telemetria, análise de dados operacionais e painéis para apresentação a clientes.</p></li>
+        <li><h3>Almoxarife</h3><p class="quando">Planejar Terceirização e Serviços, 2022 a 2023</p><p>Controle de estoque, notas fiscais e expedição.</p></li>
+        <li><h3>Técnico em TI</h3><p class="quando">RMR Consultoria em TI, 2021 a 2022</p><p>Suporte a usuários, redes, servidores e backups.</p></li>
+      </ul>
+      <div class="estudos"><h3>Formação</h3><ul><li>Análise e Desenvolvimento de Sistemas, UniCesumar</li><li>Engenharia de Software, UNINTER (em andamento)</li><li>Certificado Google Data Analytics</li><li>Técnico em Segurança do Trabalho</li></ul></div>
+    </div>
+  </section>
+
+  <section class="secao contato" id="contato">
+    <h2>Vamos conversar sobre dados?</h2>
+    <p>Procuro vagas de Analista de Dados ou BI em Belo Horizonte e região, presencial ou remoto.</p>
+    <div class="acoes"><a class="botao cheio" href="https://www.linkedin.com/in/gersonjuniordev/">Falar pelo LinkedIn</a><a class="botao" href="https://github.com/gersonjuniordev/gersonjuniordev.github.io">Ver tudo no GitHub</a></div>
+  </section>
+</main>
+<dialog id="zoom" aria-label="Imagem ampliada"><form method="dialog"><button>Fechar</button></form><div></div></dialog>
+<script>
+const serie=[["2015-12",3.232],["2016-01",3.201],["2016-02",3.528],["2016-03",4.446],["2016-04",4.55],["2016-05",4.508],["2016-06",4.966],["2016-07",5.071],["2016-08",4.841],["2016-09",5.322],["2016-10",5.679],["2016-11",6.555],["2016-12",7.02],["2017-01",7.257],["2017-02",7.151],["2017-03",7.343],["2017-04",6.886],["2017-05",7.387],["2017-06",7.041],["2017-07",6.366],["2017-08",6.631],["2017-09",5.571],["2017-10",4.672],["2017-11",4.568],["2017-12",3.937],["2018-01",4.03],["2018-02",3.797],["2018-03",3.72],["2018-04",3.637],["2018-05",3.544],["2018-06",2.02],["2018-07",1.929],["2018-08",2.214],["2018-09",1.889],["2018-10",1.859],["2018-11",2.359],["2018-12",2.655],["2019-01",2.624],["2019-02",2.512],["2019-03",1.84],["2019-04",1.486],["2019-05",1.76],["2019-06",3.032],["2019-07",3.176],["2019-08",2.486],["2019-09",2.533],["2019-10",2.404],["2019-11",1.67],["2019-12",0.186],["2020-01",0.296],["2020-02",0.236],["2020-03",0.433],["2020-04",1.319],["2020-05",1.102],["2020-06",0.115],["2020-07",-0.054],["2020-08",-0.428],["2020-09",-1.101],["2020-10",-1.846],["2020-11",-2.216],["2020-12",-2.409],["2021-01",-2.447],["2021-02",-3.037],["2021-03",-3.157],["2021-04",-3.755],["2021-05",-4.216],["2021-06",-3.781],["2021-07",-4.353],["2021-08",-4.039],["2021-09",-3.625],["2021-10",-2.641],["2021-11",-2.699],["2021-12",-0.737],["2022-01",-1.023],["2022-02",0.187],["2022-03",0.405],["2022-04",-0.34],["2022-05",0.912],["2022-06",1.218],["2022-07",2.89],["2022-08",4.62],["2022-09",6.141],["2022-10",6.838],["2022-11",7.412],["2022-12",7.53],["2023-01",7.54],["2023-02",7.722],["2023-03",8.695],["2023-04",9.181],["2023-05",9.443],["2023-06",10.264],["2023-07",9.383],["2023-08",8.261],["2023-09",7.192],["2023-10",7.566],["2023-11",7.228],["2023-12",6.814],["2024-01",6.931],["2024-02",6.463],["2024-03",6.567],["2024-04",6.811],["2024-05",6.326],["2024-06",6.018],["2024-07",5.743],["2024-08",6.008],["2024-09",6.057],["2024-10",5.72],["2024-11",6.081],["2024-12",7.077],["2025-01",8.311],["2025-02",7.798],["2025-03",8.317],["2025-04",8.263],["2025-05",8.954],["2025-06",9.159],["2025-07",9.289],["2025-08",9.388],["2025-09",9.344],["2025-10",9.858],["2025-11",10.088],["2025-12",10.297],["2026-01",10.11],["2026-02",10.777],["2026-03",10.185],["2026-04",9.683],["2026-05",9.334],["2026-06",9.182],["2026-07",9.39],["2026-08",9.38],["2026-09",8.772],["2026-10",8.718],["2026-11",8.523]];
+const svg=document.getElementById('juro'),leitura=document.getElementById('leitura');
+const pct=v=>v.toFixed(1).replace('.',',').replace('-','−')+'%';
+const mes=m=>{const[a,n]=m.split('-');return 'jan fev mar abr mai jun jul ago set out nov dez'.split(' ')[n-1]+'/'+a};
+const vs=serie.map(p=>p[1]),iMin=vs.indexOf(Math.min(...vs)),iMax=vs.indexOf(Math.max(...vs)),fim=serie.length-1;
+let X,Y,L,H;
+function desenhar(){
+  L=svg.clientWidth;H=svg.clientHeight;
+  X=i=>i/fim*L;Y=v=>H-26-(v+4.6)/(11+4.6)*(H-66);
+  const d=serie.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');
+  const marca=(i,dy)=>{const x=X(i),anc=x>L-110?'end':'middle';return `<g class="marca"><circle cx="${x}" cy="${Y(vs[i])}" r="6" fill="#15181b"/><text x="${anc=='end'?x+8:x}" y="${Y(vs[i])+dy}" text-anchor="${anc}">${pct(vs[i])} em ${mes(serie[i][0])}</text></g>`};
+  svg.setAttribute('viewBox',`0 0 ${L} ${H}`);
+  svg.innerHTML=`<path class="area" d="${d}L${L} ${Y(0)}L0 ${Y(0)}Z"/><line x1="0" x2="${L}" y1="${Y(0)}" y2="${Y(0)}" stroke="#15181b" stroke-dasharray="2 5"/><path class="linha" pathLength="1" d="${d}"/>${marca(iMin,24)}${marca(iMax,-15)}<g id="cursor" visibility="hidden"><line y1="0" y2="${H}" stroke="#15181b"/><circle r="8" fill="#fff" stroke="#15181b" stroke-width="4"/></g>`;
+}
+function ler(i){leitura.textContent=mes(serie[i][0])+': '+pct(vs[i])}
+svg.addEventListener('pointermove',ev=>{
+  const i=Math.max(0,Math.min(fim,Math.round((ev.clientX-svg.getBoundingClientRect().left)/L*fim))),c=document.getElementById('cursor');
+  c.setAttribute('visibility','visible');c.setAttribute('transform',`translate(${X(i)} 0)`);c.lastChild.setAttribute('cy',Y(vs[i]));ler(i)});
+svg.addEventListener('pointerleave',()=>{document.getElementById('cursor').setAttribute('visibility','hidden');ler(fim)});
+desenhar();ler(fim);
+let larg=L;addEventListener('resize',()=>{if(svg.clientWidth!==larg){desenhar();larg=L}});
+
+const botoes=document.querySelectorAll('.filtros button'),projetos=document.querySelectorAll('.projeto');
+function filtrar(f){botoes.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));projetos.forEach(p=>p.hidden=f&&!p.dataset.f.split(' ').includes(f))}
+botoes.forEach(b=>b.addEventListener('click',()=>filtrar(b.dataset.f)));
+// um link para projeto escondido pelo filtro precisa reexibi-lo antes de rolar
+document.querySelectorAll('a[href^="#p"]').forEach(a=>a.addEventListener('click',()=>{if(document.querySelector(a.hash)?.hidden)filtrar('')}));
+
+const zoom=document.getElementById('zoom');
+document.querySelectorAll('button.midia').forEach(b=>b.addEventListener('click',()=>{
+  zoom.lastElementChild.replaceChildren(...JSON.parse(b.dataset.imgs).map(([src,alt])=>Object.assign(new Image(),{src,alt})));zoom.showModal()}));
+zoom.addEventListener('click',ev=>{if(ev.target===zoom)zoom.close()});
+</script>
+</body>
+</html>

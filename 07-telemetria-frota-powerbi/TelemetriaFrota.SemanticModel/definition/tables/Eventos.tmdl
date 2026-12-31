@@ -1,0 +1,127 @@
+table Eventos
+	lineageTag: fe5ada90-09ed-46a9-8dbb-70e2d95b49b5
+
+	/// Só o que a central validou. Falso positivo fica fora de todas as taxas.
+	measure 'Eventos confirmados' = CALCULATE(COUNTROWS(Eventos), KEEPFILTERS(Eventos[Validação] = "Confirmado"))
+		formatString: #,0
+		lineageTag: ffd7cc82-f668-4fa0-9db7-8d2527be9112
+
+	/// Qualidade do alerta do sensor.
+	measure '% falso positivo' = DIVIDE(CALCULATE(COUNTROWS(Eventos), KEEPFILTERS(Eventos[Validação] = "Falso positivo")), COUNTROWS(Eventos))
+		formatString: 0.0%
+		lineageTag: c67e240f-de53-4ca5-b531-58eebd527dbe
+
+	/// Taxa por exposição: permite comparar turnos e operadores com jornadas diferentes.
+	measure 'Eventos por 1.000 h' = DIVIDE([Eventos confirmados], [Horas operadas]) * 1000
+		formatString: 0.0
+		lineageTag: cc0189c7-d9eb-431d-84fc-9269218eb7fa
+
+	/// Mediana, porque poucos casos demorados puxam a média.
+	measure 'Resposta mediana (min)' = MEDIAN(Eventos[Minutos de resposta])
+		formatString: 0.0
+		lineageTag: 470e0cd0-f5b8-4643-ba2d-31cb37adf2f8
+
+	/// Vazia nos 2 primeiros meses, quando a janela ainda não fechou.
+	measure 'Taxa média móvel 3 meses' =
+			VAR UltimaData = MAX(Calendario[Data])
+			VAR Janela = DATESINPERIOD(Calendario[Data], UltimaData, -3, MONTH)
+			VAR MesesNaJanela = CALCULATE(DISTINCTCOUNT(Calendario[Mês]), Janela)
+			RETURN
+				IF(MesesNaJanela = 3, CALCULATE([Eventos por 1.000 h], Janela))
+		formatString: 0.0
+		lineageTag: 5db29812-8a53-4103-8af9-241028a0d4b8
+
+	/// Período anterior a 15/07/2026.
+	measure 'Taxa antes do treinamento' = CALCULATE([Eventos por 1.000 h], KEEPFILTERS(Calendario[Data] < DATE(2026, 7, 15)))
+		formatString: 0.0
+		lineageTag: defa5c21-687b-4422-85bf-892fa5adc651
+
+	/// A partir de 15/07/2026.
+	measure 'Taxa após o treinamento' = CALCULATE([Eventos por 1.000 h], KEEPFILTERS(Calendario[Data] >= DATE(2026, 7, 15)))
+		formatString: 0.0
+		lineageTag: 938ea472-1e44-4a62-8ab6-ff1d80bebea6
+
+	/// Variação da taxa. Comparação antes e depois, sem grupo de controle.
+	measure 'Efeito do treinamento %' = DIVIDE([Taxa após o treinamento] - [Taxa antes do treinamento], [Taxa antes do treinamento])
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 32c735a1-46d3-428b-9170-69676cfbca5f
+
+	column 'Evento ID'
+		dataType: int64
+		isHidden
+		lineageTag: 48a23d69-8e12-4d8d-b484-0febb517a3fd
+		summarizeBy: none
+		sourceColumn: Evento ID
+
+	column Data
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 6261d5eb-811f-4ce7-a24a-d9dfd8b21d8b
+		summarizeBy: none
+		sourceColumn: Data
+
+	column Turno
+		dataType: string
+		isHidden
+		lineageTag: 5dbbc94e-7bd6-45fb-9cec-c8413ad0b690
+		summarizeBy: none
+		sourceColumn: Turno
+
+	column 'Equipamento ID'
+		dataType: int64
+		isHidden
+		lineageTag: 4ebe11b9-ae47-4c87-ad5f-9aa6389ee466
+		summarizeBy: none
+		sourceColumn: Equipamento ID
+
+	column 'Operador ID'
+		dataType: int64
+		isHidden
+		lineageTag: a2fe74e4-84fd-4c15-bd00-2a24360485bb
+		summarizeBy: none
+		sourceColumn: Operador ID
+
+	column 'Tipo de evento'
+		dataType: string
+		lineageTag: 627f0454-1dc3-4e32-93fb-7b1bc99c3ca9
+		summarizeBy: none
+		sourceColumn: Tipo de evento
+
+	column Severidade
+		dataType: string
+		lineageTag: a01e8cb0-2460-46b1-aec9-c14aa2fdc3ea
+		summarizeBy: none
+		sourceColumn: Severidade
+
+	column Validação
+		dataType: string
+		lineageTag: 4895437d-4f44-448d-8131-9ed3deda1a15
+		summarizeBy: none
+		sourceColumn: Validação
+
+	column 'Minutos de resposta'
+		dataType: double
+		isHidden
+		lineageTag: 4fa5d015-ac3d-40db-9983-9fa557aed4cb
+		summarizeBy: none
+		sourceColumn: Minutos de resposta
+
+	column 'Hora do dia'
+		dataType: int64
+		lineageTag: 84835172-661b-486c-9a7c-296e48752f38
+		summarizeBy: none
+		sourceColumn: Hora do dia
+
+	partition Eventos = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.PromoteHeaders(Csv.Document(File.Contents(PastaDados & "\eventos.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Fonte, {{"evento_id", Int64.Type}, {"data_hora", type datetime}, {"data", type date}, {"turno", type text}, {"equipamento_id", Int64.Type}, {"operador_id", Int64.Type}, {"tipo_evento", type text}, {"severidade", type text}, {"validacao", type text}, {"minutos_resposta", type number}}, "en-US"),
+				    Nomes = Table.RenameColumns(Tipos, {{"evento_id", "Evento ID"}, {"data", "Data"}, {"turno", "Turno"}, {"equipamento_id", "Equipamento ID"}, {"operador_id", "Operador ID"}, {"tipo_evento", "Tipo de evento"}, {"severidade", "Severidade"}, {"validacao", "Validação"}, {"minutos_resposta", "Minutos de resposta"}}),
+				    Hora = Table.AddColumn(Nomes, "Hora do dia", each Time.Hour([data_hora]), Int64.Type),
+				    Final = Table.RemoveColumns(Hora, {"data_hora"})
+				in
+				    Final
+

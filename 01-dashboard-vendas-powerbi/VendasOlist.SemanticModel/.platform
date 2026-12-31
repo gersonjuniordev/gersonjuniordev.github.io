@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "VendasOlist"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "70424a0e-6b21-4165-a353-db6cdcf56205"
+  }
+}

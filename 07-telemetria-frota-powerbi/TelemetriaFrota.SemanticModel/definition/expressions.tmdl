@@ -1,0 +1,4 @@
+/// Pasta com os dados. Troque pelo caminho no seu computador.
+expression PastaDados = "D:\Projetos\dataanalyst\07-telemetria-frota-powerbi\dados" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 13262447-b1c6-46d0-9835-5a0b4683d764
+

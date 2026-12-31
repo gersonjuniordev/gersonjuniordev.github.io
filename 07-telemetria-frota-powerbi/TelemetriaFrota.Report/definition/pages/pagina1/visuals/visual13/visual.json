@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "visual13",
+  "position": {
+    "x": 800,
+    "y": 440,
+    "z": 1300,
+    "height": 260,
+    "width": 460,
+    "tabOrder": 1300
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Eventos"
+                    }
+                  },
+                  "Property": "Tipo de evento"
+                }
+              },
+              "queryRef": "Eventos.Tipo de evento",
+              "nativeQueryRef": "Tipo de evento"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Eventos"
+                    }
+                  },
+                  "Property": "Taxa antes do treinamento"
+                }
+              },
+              "queryRef": "Eventos.Taxa antes do treinamento",
+              "nativeQueryRef": "Taxa antes do treinamento",
+              "displayName": "Antes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Eventos"
+                    }
+                  },
+                  "Property": "Taxa após o treinamento"
+                }
+              },
+              "queryRef": "Eventos.Taxa após o treinamento",
+              "nativeQueryRef": "Taxa após o treinamento",
+              "displayName": "Depois"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Eventos"
+                    }
+                  },
+                  "Property": "Efeito do treinamento %"
+                }
+              },
+              "queryRef": "Eventos.Efeito do treinamento %",
+              "nativeQueryRef": "Efeito do treinamento %",
+              "displayName": "Variação"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Eventos por 1.000 h, antes e depois do treinamento'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+relationship 6caed206-50a5-53ea-8b72-88d29fb70784
+	fromColumn: Eventos.Data
+	toColumn: Calendario.Data
+
+relationship 12697e65-263e-5ab4-bf80-08a8a740cfe0
+	fromColumn: Eventos.Turno
+	toColumn: Turnos.Turno
+
+relationship 35f7aa2f-c690-5161-a96f-bb2cde2f2296
+	fromColumn: Eventos.'Equipamento ID'
+	toColumn: Equipamentos.'Equipamento ID'
+
+relationship a8867b4a-8c80-5a2e-9f90-0f71a637eacd
+	fromColumn: Eventos.'Operador ID'
+	toColumn: Operadores.'Operador ID'
+
+relationship 92e8b620-d282-5ff1-b82b-954d86f9a2b5
+	fromColumn: Jornadas.Data
+	toColumn: Calendario.Data
+
+relationship 0b508f62-10f0-539b-8db5-aa45661a43fc
+	fromColumn: Jornadas.Turno
+	toColumn: Turnos.Turno
+
+relationship a085d34d-8285-5b3f-8bd4-dbad36a35a53
+	fromColumn: Jornadas.'Equipamento ID'
+	toColumn: Equipamentos.'Equipamento ID'
+
+relationship a582d91f-a1b1-5179-949b-5ad869f7b022
+	fromColumn: Jornadas.'Operador ID'
+	toColumn: Operadores.'Operador ID'
+

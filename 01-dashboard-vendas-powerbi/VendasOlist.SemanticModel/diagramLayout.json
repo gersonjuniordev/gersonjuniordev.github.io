@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 163.37033816085125,
+            "y": 130.84829008192168
+          },
+          "nodeIndex": "Vendas",
+          "nodeLineageTag": "9d8b1144-e00f-4603-9cc7-0a9b287e2a0d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 450.398147843876,
+            "y": 359.27276462827763
+          },
+          "nodeIndex": "Calendario",
+          "nodeLineageTag": "39ae4309-087d-4ca8-9f1a-0e827ea3f7d5",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 163.33137364420304,
+            "y": 515.32556924326343
+          },
+          "nodeIndex": "Estados",
+          "nodeLineageTag": "a29a57ca-8fa1-4e0d-b38a-6d62bb4b9a1b",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 450.35656357976694,
+            "y": 588.14433482309369
+          },
+          "nodeIndex": "Pedidos",
+          "nodeLineageTag": "c89b10b5-9f13-480e-89e2-19bf1a29cb7e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -50
+          },
+          "nodeIndex": "Produtos",
+          "nodeLineageTag": "aaea6e55-e001-492e-afee-49fc8ac5f339",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

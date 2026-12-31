@@ -1,0 +1,20 @@
+ferramenta,pct_geral,pct_junior,pct_pleno,pct_senior
+SQL,73.4,76.9,76.9,82.8
+Power BI,66.0,92.3,63.5,62.1
+Python,55.2,69.2,50.0,65.5
+Estatística,52.2,38.5,55.8,58.6
+Excel,41.9,38.5,50.0,24.1
+Governança,39.4,46.2,32.7,48.3
+Modelagem de dados,31.5,46.2,34.6,29.3
+ETL/ELT,26.1,38.5,26.9,31.0
+Databricks/Spark,23.2,23.1,28.8,29.3
+DAX,17.2,15.4,15.4,22.4
+Azure/Fabric,15.3,15.4,17.3,17.2
+Looker,15.3,23.1,13.5,13.8
+AWS,13.8,7.7,17.3,20.7
+IA generativa,13.8,0.0,9.6,12.1
+Power Query,13.3,0.0,13.5,19.0
+Tableau,12.3,23.1,11.5,12.1
+GCP,11.3,15.4,11.5,13.8
+BigQuery,10.3,15.4,13.5,6.9
+Teste A/B,7.4,0.0,3.8,13.8
